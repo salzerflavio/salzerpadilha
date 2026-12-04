@@ -41,12 +41,14 @@ if MODE == 'remote':
     WM1, WM2 = url('orig/img/wordmark-1-white.png'), url('orig/img/wordmark-2-white.png')
     BADGE = {k: url(f'orig/img/badge-{k}.png') for k in ('lion', 'effie', 'clube')}
     HERO = 'data:video/mp4;base64,' + b64(ROOT + '/content/orig/img/home.mp4')
+    CH = 'https://salzerflavio.github.io/salzerpadilha/img/chars/'
     HERO_P = 'data:image/jpeg;base64,' + b64(ROOT + '/content/orig/img/home.jpg')
 else:
     FONT_R, FONT_M = 'fonts/Aktiv_Grotesk_Regular.woff2', 'fonts/Aktiv_Grotesk_Medium.woff2'
     WM1, WM2 = 'img/wordmark-1-white.png', 'img/wordmark-2-white.png'
     BADGE = {k: f'img/badge-{k}.png' for k in ('lion', 'effie', 'clube')}
     HERO, HERO_P = 'img/home.mp4', 'img/home.jpg'
+    CH = 'img/chars/'
 
 AWARDS = [
     ('Cannes Lions', ['1x Silver — Followers Store (Direct)', '1x Silver — Green Definition (SDG, 2018)', '1x Bronze — Followers Store (Brand Experience & Outdoor)', '1x Bronze — The Zé Theory (Engagement)', '9x Shortlist']),
@@ -66,7 +68,7 @@ awards_html = ''.join(
 page = open(f'{ROOT}/template.html').read()
 for k, v in {'%%FONT_R%%': FONT_R, '%%FONT_M%%': FONT_M, '%%WM1%%': WM1, '%%WM2%%': WM2,
              '%%B_LION%%': BADGE['lion'], '%%B_EFFIE%%': BADGE['effie'], '%%B_CLUBE%%': BADGE['clube'],
-             '%%AWARDS%%': awards_html, '%%HERO%%': HERO, '%%HERO_P%%': HERO_P, '%%DATA%%': json.dumps(DATA, ensure_ascii=False).replace('</', '<\\/')}.items():
+             '%%AWARDS%%': awards_html, '%%HERO%%': HERO, '%%CH%%': CH, '%%HERO_P%%': HERO_P, '%%DATA%%': json.dumps(DATA, ensure_ascii=False).replace('</', '<\\/')}.items():
     page = page.replace(k, v)
 os.makedirs(f'{ROOT}/site', exist_ok=True)
 out = f'{ROOT}/site/index.html' if MODE == 'local' else f'{ROOT}/site/preview.html'

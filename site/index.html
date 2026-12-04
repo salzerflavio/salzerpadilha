@@ -18,8 +18,10 @@ img,video,iframe{display:block;max-width:100%}
 
 /* ===== topo: assinatura full width que troca a ordem dos nomes sozinha ===== */
 .top{position:relative;z-index:5;padding:var(--pad) var(--pad) clamp(14px,1.4vw,24px)}
-.hero{display:none;width:100%;height:calc(100vh - var(--wmh,0px));min-height:360px;background:#000;overflow:hidden}
+.hero{display:none;width:100%;height:100vh;height:100svh;min-height:360px;background:#000;overflow:hidden}
 body.home .hero{display:block}
+body.home .top{position:absolute;left:0;right:0;top:0;z-index:5;pointer-events:none}
+body.home .top a{pointer-events:auto}
 .hero video{width:100%;height:100%;object-fit:cover}
 .wm{display:block;position:relative;width:100%;aspect-ratio:3839/586;overflow:hidden}
 .wm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.1s cubic-bezier(.7,0,.2,1),filter 1.1s cubic-bezier(.7,0,.2,1),opacity 1.1s}
@@ -27,7 +29,7 @@ body.home .hero{display:block}
 .wm img.in{transform:translateY(104%);filter:blur(6px);opacity:.3;transition:none}
 .nav{display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--pad);padding:clamp(16px,1.6vw,28px) 0;border-bottom:1px solid var(--hair);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(20px,1.9vw,34px);line-height:1;letter-spacing:-.01em;position:sticky;top:0;z-index:30;color:#fff;transition:background .35s,border-color .35s}
 .nav.solid{background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--hair)!important;margin-left:0;margin-right:0;padding-left:var(--pad);padding-right:var(--pad)}
-body.home .nav{border-bottom-color:transparent;margin-bottom:calc(-1 * var(--navh,0px))}
+body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0px))}
 .nav a{opacity:.7}
 .nav a{opacity:.55;transition:opacity .25s}
 .nav a:hover,.nav a.on{opacity:1}
@@ -95,13 +97,14 @@ body.home .nav{border-bottom-color:transparent;margin-bottom:calc(-1 * var(--nav
 .ab p{font-size:clamp(18px,1.5vw,26px);line-height:1.35;max-width:34ch}
 .ab .reach a{display:block;font-size:15px;margin-top:6px}
 .ab .reach a:hover{opacity:.6}
-/* personagens com os olhos seguindo o cursor */
-.chars{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1vw,18px);padding:clamp(48px,6vw,120px) 0;border-bottom:1px solid var(--hair)}
-.char{aspect-ratio:4/5}
-.eyes{display:flex;gap:clamp(18px,2vw,36px)}
-.eye{width:clamp(64px,7vw,128px);aspect-ratio:1;border-radius:50%;background:#fff;position:relative;overflow:hidden}
-.eye i{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;border-radius:50%;background:#000;transform:translate(-50%,-50%)}
-.char .nm{position:absolute;left:16px;bottom:14px;opacity:.45}
+/* personagens: olhos seguem o cursor, cabeça dá uma leve guinada */
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1vw,18px);padding:clamp(48px,6vw,120px) 0;border-bottom:1px solid var(--hair);perspective:1400px}
+.char{margin:0;text-align:center}
+.head{position:relative;aspect-ratio:1;transform-style:preserve-3d;will-change:transform}
+.head .ly,.head .pup{position:absolute;display:block;pointer-events:none;user-select:none}
+.head .ly{inset:0;width:100%;height:100%}
+.head .pup{height:auto;will-change:transform}
+.char figcaption{opacity:.55;margin-top:6px}
 .awards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,3vw,56px) 4vw;padding:clamp(48px,6vw,120px) 0}
 .awards .hd{grid-column:1/-1;font-weight:400;font-size:clamp(34px,4.4vw,84px);letter-spacing:-.035em;line-height:1}
 .aw h4{font-weight:500;font-size:15px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
@@ -125,8 +128,8 @@ footer a:hover{opacity:.6}
   <a class="wm" href="#/" aria-label="Salzer & Padilha"><img src="img/wordmark-2-white.png" alt=""><img src="img/wordmark-1-white.png" alt="" class="in"></a>
 
 </header>
-<nav class="nav"><a href="#/" data-v="work">Work</a><a href="#about" data-v="about">About</a><a href="https://flaviosalzer.com" target="_blank" rel="noopener">Flavio</a><a href="https://www.linkedin.com/in/gabrielpadilha" target="_blank" rel="noopener">Padilha</a></nav>
 <section class="hero" id="hero"><video src="img/home.mp4" poster="img/home.jpg" muted loop playsinline autoplay preload="auto"></video></section>
+<nav class="nav"><a href="#/" data-v="work">Work</a><a href="#about" data-v="about">About</a><a href="https://flaviosalzer.com" target="_blank" rel="noopener">Flavio</a><a href="https://www.linkedin.com/in/gabrielpadilha" target="_blank" rel="noopener">Padilha</a></nav>
 
 <main>
   <section class="view" id="v-work"><ul class="list" id="list"></ul></section>
@@ -138,8 +141,8 @@ footer a:hover{opacity:.6}
       <div class="reach"><div class="mono" style="opacity:.55">Reach out</div><a href="mailto:contato@flaviosalzer.com">contato@flaviosalzer.com</a><a href="mailto:contato@gabrielpadilha.com.br">contato@gabrielpadilha.com.br</a></div>
     </div>
     <div class="chars">
-      <div class="slot char"><span class="lb mono">Personagem Salzer — entra com a identidade nova</span><div class="eyes"><div class="eye"><i></i></div><div class="eye"><i></i></div></div><span class="nm mono">Salzer</span></div>
-      <div class="slot char"><span class="lb mono">Personagem Padilha — entra com a identidade nova</span><div class="eyes"><div class="eye"><i></i></div><div class="eye"><i></i></div></div><span class="nm mono">Padilha</span></div>
+      <figure class="char"><div class="head"><img class="ly" src="img/chars/flavio-globos.webp" alt=""><img class="pup" src="img/chars/flavio-pupila-esq.png" alt="" style="left:36.523%;top:51.807%;width:4.785%"><img class="pup" src="img/chars/flavio-pupila-dir.png" alt="" style="left:59.521%;top:51.807%;width:4.785%"><img class="ly" src="img/chars/flavio-rosto.webp" alt="Salzer"></div><figcaption class="mono">Salzer</figcaption></figure>
+      <figure class="char"><div class="head"><img class="ly" src="img/chars/padilha-globos.webp" alt=""><img class="pup" src="img/chars/padilha-pupila-esq.png" alt="" style="left:36.279%;top:45.947%;width:5.225%"><img class="pup" src="img/chars/padilha-pupila-dir.png" alt="" style="left:60.840%;top:45.947%;width:5.225%"><img class="ly" src="img/chars/padilha-rosto.webp" alt="Padilha"></div><figcaption class="mono">Padilha</figcaption></figure>
     </div>
     <div class="awards"><h3 class="hd">Awards & Recognition</h3><div class="aw"><h4>Cannes Lions</h4><ul><li>1x Silver — Followers Store (Direct)</li><li>1x Silver — Green Definition (SDG, 2018)</li><li>1x Bronze — Followers Store (Brand Experience &amp; Outdoor)</li><li>1x Bronze — The Zé Theory (Engagement)</li><li>9x Shortlist</li></ul></div><div class="aw"><h4>Effie Brazil &amp; Latam</h4><ul><li>4x Gold — The Zé Theory</li><li>1x Gold — Fanta Guaraná (Product Launch, 2018)</li><li>1x Silver — The Zé Theory</li><li>1x Silver — Zé Delivery</li><li>1x Bronze — Zé Delivery</li><li>1x Bronze — Spaten Fight Night (Content Partnership, 2024)</li></ul></div><div class="aw"><h4>Brazilian Creative Club</h4><ul><li>1x Bronze — The Zé Theory (Film &amp; Social)</li><li>1x Bronze — Look for Earth for Cop30 (Film)</li><li>1x Bronze — The New Tropical - Devassa Mix Tropical (Branded Content, 2021)</li></ul></div><div class="aw"><h4>Clio Awards</h4><ul><li>2x Shortlist — The Zé Theory</li></ul></div><div class="aw"><h4>Promax BDA Latin America</h4><ul><li>2x Gold — Green Definition (2018)</li></ul></div><div class="aw"><h4>The Andy&#x27;s</h4><ul><li>1x Gold — The Zé Theory</li></ul></div><div class="aw"><h4>Other recognitions</h4><ul><li>Profissionais do Ano — 4x Gold</li><li>Profissionais do Ano — 7x Shortlist</li><li>Melhor Comercial do Brasil — 1x Gold</li><li>Lusófonos — 3x Silver</li><li>Lusófonos — 2x Bronze</li><li>Lusófonos — 6x Shortlist</li><li>WPP&#x27;ed Cream — 1x Winner (XP Investments, 2019)</li></ul></div><div class="aw"><h4>Young Lions Health</h4><ul><li>1x Shortlist — Do Nothing (2019)</li></ul></div><div class="aw"><h4>Jury</h4><ul><li>KIAF 2026 — Experience &amp; Activation, PR, DM, Brand Experience Craft, PR Craft, DM Craft</li><li>Festival Nacional da Criatividade Fenapro</li><li>FestPro Sinapro CE</li><li>Colibri Sinapro ES</li></ul></div></div>
   </section>
@@ -188,9 +191,19 @@ function project(slug){
     <a class="next" href="#p/${n.slug}"><span class="mono" style="opacity:.55">Next</span><b>${esc(n.title)} →</b></a>`;
   reveal()}
 
-/* 5. olhos seguindo o cursor */
-addEventListener("mousemove",e=>{document.querySelectorAll(".eye").forEach(eye=>{const r=eye.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(r.width*.28,Math.hypot(e.clientX-cx,e.clientY-cy)/8);
-  eye.firstElementChild.style.transform=`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px))`})},{passive:true});
+/* 5. personagens: pupilas seguem o cursor e a cabeça gira de leve */
+{const heads=[...document.querySelectorAll(".head")].map(h=>({h,p:[...h.querySelectorAll(".pup")],x:0,y:0,tx:0,ty:0}));
+ let mx=innerWidth/2,my=innerHeight/2,run=0;
+ const tick=()=>{run=0;let moving=false;
+  heads.forEach(o=>{const r=o.h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+   const cx=r.left+r.width/2,cy=r.top+r.height*.54,dx=(mx-cx)/(innerWidth*.5),dy=(my-cy)/(innerHeight*.5);
+   o.tx=Math.max(-1,Math.min(1,dx));o.ty=Math.max(-1,Math.min(1,dy));
+   o.x+=(o.tx-o.x)*.12;o.y+=(o.ty-o.y)*.12;if(Math.abs(o.tx-o.x)+Math.abs(o.ty-o.y)>.002)moving=true;
+   const w=r.width;o.h.style.transform=`rotateY(${o.x*7}deg) rotateX(${-o.y*5}deg) translateX(${o.x*w*.01}px)`;
+   o.p.forEach(p=>p.style.transform=`translate(${o.x*w*.034}px,${o.y*w*.011}px)`)});
+  if(moving)run=requestAnimationFrame(tick)};
+ const go=()=>{if(!run)run=requestAnimationFrame(tick)};
+ addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;go()},{passive:true});addEventListener("scroll",go,{passive:true})}
 
 /* revelação no scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
