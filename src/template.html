@@ -340,7 +340,9 @@ const peek={classList:{remove(){},add(){}}};
 const vimeo=id=>`<div class="vid rv"><iframe src="https://player.vimeo.com/video/${id}?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Film"></iframe></div>`;
 const media=m=>m.kind==="video"?`<video src="${m.src}" poster="${m.poster||""}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${m.src}" alt="" loading="lazy" decoding="async">`;
 function block(m){
-  if(m.type==="video")return vimeo(m.id);
+  if(m.type==="video"){const y=(m.href||"").match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+    if(y)return `<div class="vid rv"><iframe src="https://www.youtube-nocookie.com/embed/${y[1]}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Film"></iframe></div>`;
+    const v=m.id||((m.href||"").match(/vimeo\.com\/(?:video\/)?(\d+)/)||[])[1];return v?vimeo(v):""}
   if(m.type==="image")return `<div class="im rv">${media(m)}</div>`;
   if(m.type==="row")return `<div class="rw rv">${m.items.map(i=>`<div style="flex:${i.w&&i.h?(i.w/i.h).toFixed(3):1} 1 0">${media(i)}</div>`).join("")}</div>`;
   if(m.type==="embed")return `<div class="emb rv"><iframe src="${esc(m.src)}" height="${(m.ratio||"").endsWith("px")?parseInt(m.ratio):360}" loading="lazy"></iframe></div>`;
