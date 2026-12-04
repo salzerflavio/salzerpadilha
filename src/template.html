@@ -89,6 +89,8 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .gal .rw>div{background:var(--ph);min-width:0}
 .gal .rw img,.gal .rw video{width:100%;height:100%;object-fit:cover}
 .gal .emb iframe{width:100%;border:0}
+.gal .tx{text-align:center;font-size:clamp(20px,1.9vw,34px);line-height:1.3;letter-spacing:-.01em;max-width:36ch;margin:clamp(40px,6vw,110px) auto}
+.gal .tx big{font-size:inherit}.gal .tx b{font-weight:500}
 .gal hr{border:0;border-top:1px solid var(--hair);margin:clamp(24px,3vw,48px) 0}
 .next{display:flex;justify-content:space-between;align-items:baseline;padding:clamp(32px,4vw,64px) 0;border-top:1px solid var(--hair);margin-bottom:clamp(24px,3vw,48px)}
 .next b{font-weight:400;font-size:clamp(30px,4.6vw,88px);letter-spacing:-.035em;line-height:1}
@@ -331,6 +333,7 @@ function block(m){
   if(m.type==="image")return `<div class="im rv">${media(m)}</div>`;
   if(m.type==="row")return `<div class="rw rv">${m.items.map(i=>`<div style="flex:${i.w&&i.h?(i.w/i.h).toFixed(3):1} 1 0">${media(i)}</div>`).join("")}</div>`;
   if(m.type==="embed")return `<div class="emb rv"><iframe src="${esc(m.src)}" height="${(m.ratio||"").endsWith("px")?parseInt(m.ratio):360}" loading="lazy"></iframe></div>`;
+  if(m.type==="text")return `<div class="tx rv">${m.html.replace(/<(?!\/?(b|big|br|i|em|small|strong)\b)[^>]*>/gi,"").replace(/\n/g,"<br>")}</div>`;
   if(m.type==="divider")return "<hr>";return ""}
 function project(slug){
   const i=DATA.findIndex(p=>p.slug===slug),p=DATA[i];if(!p)return route("#/");
