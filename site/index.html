@@ -460,9 +460,11 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  const smoke=(w,after)=>{const c=st.querySelector(`.char[data-who=${w}]`),V=window.__vape,narrow=matchMedia("(max-width:800px)").matches;
    if(!V||busy||!c){after&&after();return}
    busy=true;const head=c.querySelector(".head"),cur=$("#cur"),vid=head.querySelector(".exv");
+   // o vídeo tem fundo preto quadrado: a outra cabeça fica por cima pra não ser cortada por ele
+   st.querySelectorAll(".char").forEach(o=>o.style.zIndex=o===c?1:2);
    const M={flavio:[.525,.725],padilha:[.494,.681]}[w];
    const mouth=()=>{const r=head.getBoundingClientRect();return{x:r.left+r.width*M[0],y:r.top+r.height*M[1]}};
-   const end=()=>{if(!busy)return;delete head.dataset.ex;V.release();cur.classList.remove("gone");busy=false};
+   const end=()=>{if(!busy)return;delete head.dataset.ex;setTimeout(()=>st.querySelectorAll(".char").forEach(o=>o.style.zIndex=""),700);V.release();cur.classList.remove("gone");busy=false};
    V.grab(mouth);
    setTimeout(()=>{cur.classList.add("gone");try{vid.currentTime=0}catch(e){}
      vid.play().then(()=>{head.dataset.ex="v"}).catch(()=>{});
