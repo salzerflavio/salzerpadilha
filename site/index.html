@@ -212,7 +212,7 @@ footer{align-items:flex-end}
 @keyframes spin{0%,80%{transform:rotate(0)}88%{transform:rotate(-14deg)}94%{transform:rotate(6deg)}100%{transform:rotate(0)}}
 @media (hover:none),(pointer:coarse){#cur,#fx{display:none}}
 @media(max-width:800px){
-  .hv{--W:calc(52svh * 1.7778);--H:52svh;top:calc(var(--wmh,60px) - 1svh)}
+  .hero{height:calc(var(--wmh,60px) + 54svh);min-height:0}.hv{--W:calc(54svh * 1.7778);--H:54svh;top:var(--wmh,60px)}
   .nav{display:flex;justify-content:space-between;font-size:clamp(15px,4.6vw,19px)}
   .row{grid-template-columns:1fr auto}.row .cl{grid-column:1/-1}
   .ph .cols,.ab{grid-template-columns:1fr}
