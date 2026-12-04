@@ -141,6 +141,12 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .ab>.in,.awards .hd.in,.aw.in{opacity:1;transform:none}
 .aw li{opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .aw.in li{opacity:.75;transform:none}
+/* textos do about: paralaxe sutil no scroll e hover leve nas linhas */
+.ab>*,.awards .hd,.aw{will-change:translate}
+.panel li b,.panel li span{transition:translate .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.panel li:hover b{translate:8px 0}.panel li:hover span{translate:4px 0}
+.aw li{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1),translate .4s cubic-bezier(.2,.7,.2,1)}
+.aw li:hover{translate:6px 0;opacity:1!important}
 /* experiências */
 .exp{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:clamp(32px,4vw,72px) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .exp h3.nm{font-weight:400;font-size:clamp(40px,5.2vw,100px);line-height:1;letter-spacing:-.04em;margin-bottom:clamp(18px,2vw,32px)}
@@ -440,6 +446,13 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
  document.querySelectorAll(".ab>*,.awards .hd,.aw").forEach(el=>ob.observe(el));
  if(matchMedia("(max-width:800px)").matches){document.querySelectorAll(".panel li,.panel h3,.panel h4").forEach((el,i)=>{el.style.transitionDelay=(i%4*.05)+"s";ob.observe(el)})}}
+
+/* paralaxe sutil nos textos do about: cada bloco anda numa velocidade um pouco diferente */
+{const els=[[".ab h2",.06],[".ab p",.03],[".reach",.1],[".awards .hd",.05]].flatMap(([q,k])=>[...document.querySelectorAll(q)].map(e=>[e,k]));
+ document.querySelectorAll(".aw").forEach((e,i)=>els.push([e,.02+(i%3)*.035]));
+ let q=0;const run=()=>{q=0;if(!document.body.classList.contains("about"))return;const vh=innerHeight;
+   els.forEach(([e,k])=>{const r=e.getBoundingClientRect(),c=r.top+r.height/2-vh/2;if(r.bottom<-200||r.top>vh+200)return;e.style.translate=`0 ${(-c*k).toFixed(1)}px`})};
+ addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});addEventListener("hashchange",()=>setTimeout(run,80));run()}
 
 /* revelação no scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
