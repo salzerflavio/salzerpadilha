@@ -170,11 +170,11 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .char[data-who=padilha] .head{animation-duration:5.4s;animation-delay:-1.7s}
 @keyframes breathe{0%,100%{scale:1 1;translate:0 0}45%{scale:1.012 1.02;translate:0 -.7%}}
 /* brilhinhos pulsando */
-.spk{position:absolute;width:5.5%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;animation:spk 3.8s ease-in-out infinite;opacity:0;
-  background:radial-gradient(circle,rgba(255,255,255,.95) 0 3%,rgba(255,245,225,.45) 7%,transparent 22%),
-    linear-gradient(90deg,transparent 0,rgba(255,250,240,.9) 50%,transparent 100%) center/100% 2.2% no-repeat,
-    linear-gradient(0deg,transparent 0,rgba(255,250,240,.9) 50%,transparent 100%) center/2.2% 100% no-repeat}
-@keyframes spk{0%,100%{opacity:0;scale:.35;rotate:0deg}18%{opacity:1;scale:1}32%{opacity:.25;scale:.6}48%{opacity:.9;scale:.85;rotate:20deg}70%{opacity:0;scale:.4}}
+.spk{position:absolute;width:8%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;mix-blend-mode:screen;animation:spk 3.4s ease-in-out infinite;opacity:0;filter:drop-shadow(0 0 6px rgba(255,255,255,.9));
+  background:radial-gradient(circle,#fff 0 4%,rgba(255,250,235,.8) 8%,rgba(255,245,225,.25) 18%,transparent 30%),
+    linear-gradient(90deg,transparent 0,#fff 50%,transparent 100%) center/100% 3.2% no-repeat,
+    linear-gradient(0deg,transparent 0,#fff 50%,transparent 100%) center/3.2% 100% no-repeat}
+@keyframes spk{0%,100%{opacity:0;scale:.3;rotate:0deg}16%{opacity:1;scale:1.15}30%{opacity:.4;scale:.7}46%{opacity:1;scale:1;rotate:25deg}68%{opacity:0;scale:.35}}
 .char figcaption{opacity:.55;margin-top:6px}
 .awards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,3vw,56px) 4vw;padding:clamp(48px,6vw,120px) 0}
 .awards .hd{grid-column:1/-1;font-weight:400;font-size:clamp(34px,4.4vw,84px);letter-spacing:-.035em;line-height:1}
