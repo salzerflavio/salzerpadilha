@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salzer & Padilha</title>
+<meta name="description" content="Salzer & Padilha — Creative Directors, São Paulo.">
+<style>
+@font-face{font-family:Aktiv;src:url(%%FONT_R%%) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Aktiv;src:url(%%FONT_M%%) format("woff2");font-weight:500;font-display:swap}
+:root{--bg:#000;--tx:#fff;--mute:rgba(255,255,255,.5);--hair:rgba(255,255,255,.16);--ph:#141414;--pad:max(2vw,16px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+body{font-family:Aktiv,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;min-height:100vh}
+a{color:inherit;text-decoration:none}
+img,video,iframe{display:block;max-width:100%}
+.mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+
+/* ===== topo: assinatura full width que troca a ordem dos nomes sozinha ===== */
+.top{position:relative;z-index:5;padding:var(--pad) var(--pad) clamp(14px,1.4vw,24px)}
+.hero{display:none;width:100%;height:calc(100vh - var(--wmh,0px));min-height:360px;background:#000;overflow:hidden}
+body.home .hero{display:block}
+.hero video{width:100%;height:100%;object-fit:cover}
+.wm{display:block;position:relative;width:100%;aspect-ratio:3839/586;overflow:hidden}
+.wm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.1s cubic-bezier(.7,0,.2,1),filter 1.1s cubic-bezier(.7,0,.2,1),opacity 1.1s}
+.wm img.out{transform:translateY(-104%);filter:blur(6px);opacity:.3}
+.wm img.in{transform:translateY(104%);filter:blur(6px);opacity:.3;transition:none}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--pad);padding:clamp(16px,1.6vw,28px) 0;border-bottom:1px solid var(--hair);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(20px,1.9vw,34px);line-height:1;letter-spacing:-.01em;position:sticky;top:0;z-index:30;color:#fff;transition:background .35s,border-color .35s}
+.nav.solid{background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--hair)!important;margin-left:0;margin-right:0;padding-left:var(--pad);padding-right:var(--pad)}
+body.home .nav{border-bottom-color:transparent;margin-bottom:calc(-1 * var(--navh,0px))}
+.nav a{opacity:.7}
+.nav a{opacity:.55;transition:opacity .25s}
+.nav a:hover,.nav a.on{opacity:1}
+.nav a:nth-child(2){justify-self:start}
+.nav a:nth-child(3){justify-self:start}
+.nav a:nth-child(4){justify-self:end}
+
+/* ===== views ===== */
+.view{display:none;padding:0 var(--pad)}
+.view.on{display:block;animation:vin .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== lista de trabalhos ===== */
+.list{list-style:none}
+.row{display:grid;grid-template-columns:19% minmax(0,1fr) auto;align-items:center;gap:2vw;padding:clamp(18px,2vw,34px) 0;border-bottom:1px solid var(--hair);cursor:pointer}
+.row .cl{opacity:.55}
+.row .t{font-size:clamp(34px,5.4vw,104px);line-height:1;letter-spacing:-.035em;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.row .r{display:flex;align-items:center;gap:14px}
+.row .ar{font-size:clamp(18px,1.6vw,28px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.row:hover .t{transform:translateX(1.2vw)}
+.row:hover .ar{transform:translateX(6px)}
+.list:hover .row:not(:hover) .t{opacity:.35}
+.row .t{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.bd{display:block;height:clamp(20px,1.7vw,30px);aspect-ratio:1;background:currentColor;-webkit-mask:var(--b) center/contain no-repeat;mask:var(--b) center/contain no-repeat}
+.bd.lion{--b:url(%%B_LION%%)}.bd.effie{--b:url(%%B_EFFIE%%)}.bd.clube{--b:url(%%B_CLUBE%%)}
+/* prévia que segue o cursor */
+.peek{position:fixed;left:0;top:0;width:clamp(220px,22vw,380px);aspect-ratio:1280/1002;pointer-events:none;z-index:20;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1);overflow:hidden;border-radius:4px;background:var(--ph)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img,.peek video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ===== página do projeto ===== */
+.ph{padding:clamp(40px,5vw,96px) 0 clamp(32px,4vw,64px)}
+.back{display:inline-block;margin-bottom:clamp(24px,3vw,48px);opacity:.55}
+.back:hover{opacity:1}
+.ph .eb{opacity:.55;margin-bottom:14px}
+.ph h1{font-weight:400;font-size:clamp(48px,9vw,180px);line-height:.95;letter-spacing:-.045em;margin-bottom:clamp(32px,4vw,72px)}
+.ph .cols{display:grid;grid-template-columns:7fr 4fr;gap:6vw;align-items:start}
+.ph .body p{font-size:clamp(18px,1.5vw,26px);line-height:1.35;letter-spacing:-.01em;margin-bottom:.9em;max-width:38ch}
+.ph dl{display:grid;gap:18px}
+.ph dt{opacity:.55;margin-bottom:4px}
+.ph dd{font-size:15px;line-height:1.45}
+.ph .pb{display:flex;gap:10px;margin-top:6px}
+.gal{display:grid;gap:clamp(10px,1vw,18px);padding-bottom:clamp(48px,6vw,120px)}
+.gal .vid{position:relative;aspect-ratio:16/9;background:var(--ph)}
+.gal .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gal .im{background:var(--ph)}
+.gal .im img,.gal .im video{width:100%;height:auto}
+.gal .rw{display:flex;gap:clamp(10px,1vw,18px)}
+.gal .rw>div{background:var(--ph);min-width:0}
+.gal .rw img,.gal .rw video{width:100%;height:100%;object-fit:cover}
+.gal .emb iframe{width:100%;border:0}
+.gal hr{border:0;border-top:1px solid var(--hair);margin:clamp(24px,3vw,48px) 0}
+.next{display:flex;justify-content:space-between;align-items:baseline;padding:clamp(32px,4vw,64px) 0;border-top:1px solid var(--hair);margin-bottom:clamp(24px,3vw,48px)}
+.next b{font-weight:400;font-size:clamp(30px,4.6vw,88px);letter-spacing:-.035em;line-height:1}
+.next:hover b{opacity:.6}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== sobre ===== */
+.slot{position:relative;background:var(--ph);display:grid;place-items:center;overflow:hidden}
+.slot>.lb{position:absolute;left:16px;top:14px;opacity:.45}
+.hero-v{width:100%;aspect-ratio:2400/1968;max-height:calc(100vh - 40px);margin:clamp(24px,3vw,48px) 0}
+.ab{display:grid;grid-template-columns:7fr 4fr;gap:6vw;padding:clamp(24px,3vw,56px) 0 clamp(56px,6vw,120px);border-bottom:1px solid var(--hair)}
+.ab h2{font-weight:400;font-size:clamp(34px,4.4vw,84px);line-height:1;letter-spacing:-.035em;margin-bottom:.4em}
+.ab p{font-size:clamp(18px,1.5vw,26px);line-height:1.35;max-width:34ch}
+.ab .reach a{display:block;font-size:15px;margin-top:6px}
+.ab .reach a:hover{opacity:.6}
+/* personagens com os olhos seguindo o cursor */
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1vw,18px);padding:clamp(48px,6vw,120px) 0;border-bottom:1px solid var(--hair)}
+.char{aspect-ratio:4/5}
+.eyes{display:flex;gap:clamp(18px,2vw,36px)}
+.eye{width:clamp(64px,7vw,128px);aspect-ratio:1;border-radius:50%;background:#fff;position:relative;overflow:hidden}
+.eye i{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;border-radius:50%;background:#000;transform:translate(-50%,-50%)}
+.char .nm{position:absolute;left:16px;bottom:14px;opacity:.45}
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,3vw,56px) 4vw;padding:clamp(48px,6vw,120px) 0}
+.awards .hd{grid-column:1/-1;font-weight:400;font-size:clamp(34px,4.4vw,84px);letter-spacing:-.035em;line-height:1}
+.aw h4{font-weight:500;font-size:15px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.aw li{list-style:none;font-size:14px;line-height:1.5;opacity:.75}
+
+footer{display:flex;justify-content:space-between;padding:clamp(20px,2vw,32px) var(--pad);border-top:1px solid var(--hair);opacity:.55}
+footer a:hover{opacity:.6}
+
+@media(max-width:800px){
+  .nav{grid-template-columns:1fr 1fr;row-gap:10px}.nav a:nth-child(n){justify-self:start}
+  .row{grid-template-columns:1fr auto}.row .cl{grid-column:1/-1}
+  .ph .cols,.ab{grid-template-columns:1fr}
+  .chars{grid-template-columns:1fr}.awards{grid-template-columns:1fr}
+  .peek{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="wm" href="#/" aria-label="Salzer & Padilha"><img src="%%WM2%%" alt=""><img src="%%WM1%%" alt="" class="in"></a>
+
+</header>
+<nav class="nav"><a href="#/" data-v="work">Work</a><a href="#about" data-v="about">About</a><a href="https://flaviosalzer.com" target="_blank" rel="noopener">Flavio</a><a href="https://www.linkedin.com/in/gabrielpadilha" target="_blank" rel="noopener">Padilha</a></nav>
+<section class="hero" id="hero"><video src="%%HERO%%" poster="%%HERO_P%%" muted loop playsinline autoplay preload="auto"></video></section>
+
+<main>
+  <section class="view" id="v-work"><ul class="list" id="list"></ul></section>
+  <section class="view" id="v-project"></section>
+  <section class="view" id="v-about">
+    <div class="slot hero-v"><span class="lb mono">Vídeo da dupla — entra com a identidade nova</span></div>
+    <div class="ab">
+      <div><h2>Creative Directors @ GUT São Paulo</h2><p>Together and in parallel, we've signed campaigns for Skol, Spaten, Heineken, New Balance, Zé Delivery, National Geographic and Natura, among others.</p></div>
+      <div class="reach"><div class="mono" style="opacity:.55">Reach out</div><a href="mailto:contato@flaviosalzer.com">contato@flaviosalzer.com</a><a href="mailto:contato@gabrielpadilha.com.br">contato@gabrielpadilha.com.br</a></div>
+    </div>
+    <div class="chars">
+      <div class="slot char"><span class="lb mono">Personagem Salzer — entra com a identidade nova</span><div class="eyes"><div class="eye"><i></i></div><div class="eye"><i></i></div></div><span class="nm mono">Salzer</span></div>
+      <div class="slot char"><span class="lb mono">Personagem Padilha — entra com a identidade nova</span><div class="eyes"><div class="eye"><i></i></div><div class="eye"><i></i></div></div><span class="nm mono">Padilha</span></div>
+    </div>
+    <div class="awards"><h3 class="hd">Awards & Recognition</h3>%%AWARDS%%</div>
+  </section>
+</main>
+<footer class="mono"><span>Salzer & Padilha © 2026 — Creative Direction, São Paulo</span><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">↑ Back to top</a></footer>
+<div class="peek" id="peek"></div>
+
+<script>
+const DATA=%%DATA%%;
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const badges=p=>p.badges.map(b=>`<span class="bd ${b}" title="${b}"></span>`).join("");
+
+/* 1. assinatura: a ordem dos nomes troca sozinha, rolando como um letreiro */
+{const wm=$(".wm"),[a,b]=wm.querySelectorAll("img");let cur=Math.random()<.5?a:b,nxt=cur===a?b:a;cur.className="";nxt.className="in";
+ setInterval(()=>{if(document.hidden)return;nxt.className="in";void nxt.offsetWidth;nxt.className="";cur.className="out";[cur,nxt]=[nxt,cur]},5200)}
+
+/* 2. lista de trabalhos */
+const list=$("#list");
+list.innerHTML=DATA.map(p=>`<li class="row" data-s="${p.slug}"><span class="cl mono">${esc(p.client.split(" / ")[0])}</span><span class="t">${esc(p.title)}</span><span class="r">${badges(p)}<span class="ar">→</span></span></li>`).join("");
+list.addEventListener("click",e=>{const r=e.target.closest(".row");if(r)location.hash="#p/"+r.dataset.s});
+const peek=$("#peek");let px=0,py=0,tx=0,ty=0,raf=0;
+const loop=()=>{px+=(tx-px)*.18;py+=(ty-py)*.18;peek.style.left=px+"px";peek.style.top=py+"px";raf=Math.abs(tx-px)+Math.abs(ty-py)>.3?requestAnimationFrame(loop):0};
+list.addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY;if(!peek.classList.contains("on")){px=tx;py=ty}if(!raf)raf=requestAnimationFrame(loop)});
+list.addEventListener("mouseover",e=>{const r=e.target.closest(".row");if(!r)return;const p=DATA.find(q=>q.slug===r.dataset.s);
+  if(peek.dataset.s!==p.slug){peek.dataset.s=p.slug;peek.innerHTML=`<img src="${p.thumb.src}" alt="">`+(p.thumb.hover?`<video src="${p.thumb.hover}" muted loop playsinline autoplay></video>`:"")}
+  peek.classList.add("on")});
+list.addEventListener("mouseleave",()=>peek.classList.remove("on"));
+
+/* página de projeto */
+const vimeo=id=>`<div class="vid rv"><iframe src="https://player.vimeo.com/video/${id}?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Film"></iframe></div>`;
+const media=m=>m.kind==="video"?`<video src="${m.src}" poster="${m.poster||""}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${m.src}" alt="" loading="lazy" decoding="async">`;
+function block(m){
+  if(m.type==="video")return vimeo(m.id);
+  if(m.type==="image")return `<div class="im rv">${media(m)}</div>`;
+  if(m.type==="row")return `<div class="rw rv">${m.items.map(i=>`<div style="flex:${i.w&&i.h?(i.w/i.h).toFixed(3):1} 1 0">${media(i)}</div>`).join("")}</div>`;
+  if(m.type==="embed")return `<div class="emb rv"><iframe src="${esc(m.src)}" height="${(m.ratio||"").endsWith("px")?parseInt(m.ratio):360}" loading="lazy"></iframe></div>`;
+  if(m.type==="divider")return "<hr>";return ""}
+function project(slug){
+  const i=DATA.findIndex(p=>p.slug===slug),p=DATA[i];if(!p)return route("#/");
+  const n=DATA[(i+1)%DATA.length];
+  const meta=[["Client",p.client],["Role",p.role],["Agency",p.agency],["Year",p.year],["With",p.credits]].filter(x=>x[1]);
+  $("#v-project").innerHTML=`<div class="ph"><a class="back mono" href="#/">← All work</a><div class="eb mono">${esc(p.client)}</div><h1>${esc(p.title)}</h1>
+    <div class="cols"><div class="body">${(p.body||[]).map(t=>`<p>${esc(t)}</p>`).join("")}</div>
+    <dl>${meta.map(([k,v])=>`<div><dt class="mono">${k}</dt><dd>${esc(v)}</dd></div>`).join("")}${p.badges.length?`<div><dt class="mono">Awards</dt><dd class="pb">${badges(p)}</dd></div>`:""}</dl></div></div>
+    <div class="gal">${p.media.map(block).join("")}</div>
+    <a class="next" href="#p/${n.slug}"><span class="mono" style="opacity:.55">Next</span><b>${esc(n.title)} →</b></a>`;
+  reveal()}
+
+/* 5. olhos seguindo o cursor */
+addEventListener("mousemove",e=>{document.querySelectorAll(".eye").forEach(eye=>{const r=eye.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(r.width*.28,Math.hypot(e.clientX-cx,e.clientY-cy)/8);
+  eye.firstElementChild.style.transform=`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px))`})},{passive:true});
+
+/* revelação no scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+const reveal=()=>document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));
+
+/* rotas */
+function route(h){
+  h=h||location.hash||"#/";if(location.hash!==h&&h!=="#/")history.replaceState(null,"",h);
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));peek.classList.remove("on");
+  let v="work";
+  if(h.startsWith("#p/")){project(h.slice(3));v="project"}else if(h==="#about")v="about";
+  $("#v-"+v).classList.add("on");document.body.classList.toggle("home",v==="work");
+  document.querySelectorAll(".nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="project"&&a.dataset.v==="work")));
+  scrollTo(0,0)}
+const setH=()=>{const r=document.documentElement.style;r.setProperty("--wmh",$(".top").offsetHeight+"px");r.setProperty("--navh",$(".nav").offsetHeight+"px")};addEventListener("resize",setH);setH();
+const navEl=$(".nav"),heroEl=$("#hero");addEventListener("scroll",()=>{const b=document.body.classList.contains("home")?heroEl.getBoundingClientRect().bottom:$(".top").getBoundingClientRect().bottom+navEl.offsetHeight;navEl.classList.toggle("solid",b<=navEl.offsetHeight+1)},{passive:true});
+addEventListener("hashchange",()=>route());route();
+</script>
+</body>
+</html>
