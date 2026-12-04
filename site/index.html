@@ -164,6 +164,9 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 
 footer{display:flex;justify-content:space-between;padding:clamp(20px,2vw,32px) var(--pad);border-top:1px solid var(--hair);opacity:.55}
 footer a:hover{opacity:.6}
+.btt{display:flex;flex-direction:column;align-items:center;gap:6px;animation:hintp 2.4s ease-in-out infinite}
+.btt .ar{font-size:18px;animation:hintup 1.2s cubic-bezier(.4,0,.2,1) infinite}
+footer{align-items:flex-end}
 
 
 /* ===== cursor: vape (fumaça) e perfume (borrifada), se alternando ===== */
@@ -227,7 +230,7 @@ footer a:hover{opacity:.6}
     <div class="awards"><h3 class="hd">Awards & Recognition</h3><div class="aw"><h4>Cannes Lions</h4><ul><li>1x Silver — Followers Store (Direct)</li><li>1x Silver — Green Definition (SDG, 2018)</li><li>1x Bronze — Followers Store (Brand Experience &amp; Outdoor)</li><li>1x Bronze — The Zé Theory (Engagement)</li><li>9x Shortlist</li></ul></div><div class="aw"><h4>Effie Brazil &amp; Latam</h4><ul><li>4x Gold — The Zé Theory</li><li>1x Gold — Fanta Guaraná (Product Launch, 2018)</li><li>1x Silver — The Zé Theory</li><li>1x Silver — Zé Delivery</li><li>1x Bronze — Zé Delivery</li><li>1x Bronze — Spaten Fight Night (Content Partnership, 2024)</li></ul></div><div class="aw"><h4>Brazilian Creative Club</h4><ul><li>1x Bronze — The Zé Theory (Film &amp; Social)</li><li>1x Bronze — Look for Earth for Cop30 (Film)</li><li>1x Bronze — The New Tropical - Devassa Mix Tropical (Branded Content, 2021)</li></ul></div><div class="aw"><h4>Clio Awards</h4><ul><li>2x Shortlist — The Zé Theory</li></ul></div><div class="aw"><h4>Promax BDA Latin America</h4><ul><li>2x Gold — Green Definition (2018)</li></ul></div><div class="aw"><h4>The Andy&#x27;s</h4><ul><li>1x Gold — The Zé Theory</li></ul></div><div class="aw"><h4>Other recognitions</h4><ul><li>Profissionais do Ano — 4x Gold</li><li>Profissionais do Ano — 7x Shortlist</li><li>Melhor Comercial do Brasil — 1x Gold</li><li>Lusófonos — 3x Silver</li><li>Lusófonos — 2x Bronze</li><li>Lusófonos — 6x Shortlist</li><li>WPP&#x27;ed Cream — 1x Winner (XP Investments, 2019)</li></ul></div><div class="aw"><h4>Young Lions Health</h4><ul><li>1x Shortlist — Do Nothing (2019)</li></ul></div><div class="aw"><h4>Jury</h4><ul><li>KIAF 2026 — Experience &amp; Activation, PR, DM, Brand Experience Craft, PR Craft, DM Craft</li><li>Festival Nacional da Criatividade Fenapro</li><li>FestPro Sinapro CE</li><li>Colibri Sinapro ES</li></ul></div></div>
   </section>
 </main>
-<footer class="mono"><span>Salzer & Padilha © 2026 — Creative Direction, São Paulo</span><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">↑ Back to top</a></footer>
+<footer class="mono"><span>Salzer & Padilha © 2026 — Creative Direction, São Paulo</span><a href="#top" class="btt" onclick="scrollTo({top:0,behavior:'smooth'});return false"><span class="ar">↑</span>Back to top</a></footer>
 <canvas id="fx"></canvas>
 <div id="cur" aria-hidden="true">
   <div class="tool" data-k="vape" style="--ox:4px;--oy:7px;--r:0deg;margin:-7px 0 0 -4px">

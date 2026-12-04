@@ -164,6 +164,9 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 
 footer{display:flex;justify-content:space-between;padding:clamp(20px,2vw,32px) var(--pad);border-top:1px solid var(--hair);opacity:.55}
 footer a:hover{opacity:.6}
+.btt{display:flex;flex-direction:column;align-items:center;gap:6px;animation:hintp 2.4s ease-in-out infinite}
+.btt .ar{font-size:18px;animation:hintup 1.2s cubic-bezier(.4,0,.2,1) infinite}
+footer{align-items:flex-end}
 
 
 /* ===== cursor: vape (fumaça) e perfume (borrifada), se alternando ===== */
@@ -227,7 +230,7 @@ footer a:hover{opacity:.6}
     <div class="awards"><h3 class="hd">Awards & Recognition</h3>%%AWARDS%%</div>
   </section>
 </main>
-<footer class="mono"><span>Salzer & Padilha © 2026 — Creative Direction, São Paulo</span><a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">↑ Back to top</a></footer>
+<footer class="mono"><span>Salzer & Padilha © 2026 — Creative Direction, São Paulo</span><a href="#top" class="btt" onclick="scrollTo({top:0,behavior:'smooth'});return false"><span class="ar">↑</span>Back to top</a></footer>
 <canvas id="fx"></canvas>
 <div id="cur" aria-hidden="true">
   <div class="tool" data-k="vape" style="--ox:4px;--oy:7px;--r:0deg;margin:-7px 0 0 -4px">
