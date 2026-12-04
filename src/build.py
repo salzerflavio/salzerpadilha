@@ -40,14 +40,14 @@ if MODE == 'remote':
     FONT_M = f'data:font/woff2;base64,{b64(ROOT + "/orig/fonts/Aktiv_Grotesk_Medium.woff2")}'
     WM1, WM2 = url('orig/img/wordmark-1-white.png'), url('orig/img/wordmark-2-white.png')
     BADGE = {k: url(f'orig/img/badge-{k}.png') for k in ('lion', 'effie', 'clube')}
-    HERO = 'data:video/mp4;base64,' + b64(ROOT + '/content/orig/img/home.mp4')
+    HERO = 'data:video/mp4;base64,' + b64(ROOT + '/content/orig/img/home-stack.mp4')
     CH = 'https://salzerflavio.github.io/salzerpadilha/img/chars/'
-    HERO_P = 'data:image/jpeg;base64,' + b64(ROOT + '/content/orig/img/home.jpg')
+    HERO_P = 'data:image/jpeg;base64,' + b64(ROOT + '/content/orig/img/home-stack.jpg')
 else:
     FONT_R, FONT_M = 'fonts/Aktiv_Grotesk_Regular.woff2', 'fonts/Aktiv_Grotesk_Medium.woff2'
     WM1, WM2 = 'img/wordmark-1-white.png', 'img/wordmark-2-white.png'
     BADGE = {k: f'img/badge-{k}.png' for k in ('lion', 'effie', 'clube')}
-    HERO, HERO_P = 'img/home.mp4', 'img/home.jpg'
+    HERO, HERO_P = 'img/home-stack.mp4', 'img/home-stack.jpg'
     CH = 'img/chars/'
 
 AWARDS = [
