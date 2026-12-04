@@ -97,7 +97,7 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .slot{position:relative;background:var(--ph);display:grid;place-items:center;overflow:hidden}
 .slot>.lb{position:absolute;left:16px;top:14px;opacity:.45}
 .hero-v{width:100%;aspect-ratio:2400/1968;max-height:calc(100vh - 40px);margin:clamp(24px,3vw,48px) 0}
-.ab{display:grid;grid-template-columns:7fr 4fr;gap:6vw;padding:clamp(24px,3vw,56px) 0 clamp(56px,6vw,120px);border-bottom:1px solid var(--hair)}
+.ab{display:grid;grid-template-columns:7fr 4fr;gap:6vw;padding:clamp(80px,10vw,180px) 0 clamp(56px,6vw,120px);border-bottom:1px solid var(--hair)}
 .ab h2{font-weight:400;font-size:clamp(34px,4.4vw,84px);line-height:1;letter-spacing:-.035em;margin-bottom:.4em}
 .ab p{font-size:clamp(18px,1.5vw,26px);line-height:1.35;max-width:34ch}
 .ab .reach a{display:block;font-size:15px;margin-top:6px}
@@ -452,7 +452,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
 {const els=[[".ab h2",.06],[".ab p",.03],[".reach",.1],[".awards .hd",.05]].flatMap(([q,k])=>[...document.querySelectorAll(q)].map(e=>[e,k]));
  document.querySelectorAll(".aw").forEach((e,i)=>els.push([e,.02+(i%3)*.035]));
  let q=0;const run=()=>{q=0;if(!document.body.classList.contains("about"))return;const vh=innerHeight;
-   els.forEach(([e,k])=>{const r=e.getBoundingClientRect(),c=r.top+r.height/2-vh/2;if(r.bottom<-200||r.top>vh+200)return;e.style.translate=`0 ${(-c*k).toFixed(1)}px`})};
+   els.forEach(([e,k])=>{const r=e.getBoundingClientRect(),c=r.top+r.height/2-vh/2;if(r.bottom<-200||r.top>vh+200)return;e.style.translate=`0 ${(Math.max(0,c)*k).toFixed(1)}px`})};
  addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});addEventListener("hashchange",()=>setTimeout(run,80));run()}
 
 /* home: o vídeo vai apagando conforme desce pra lista */
