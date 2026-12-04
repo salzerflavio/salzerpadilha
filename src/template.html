@@ -212,19 +212,6 @@ footer a:hover{opacity:.6}
   <div class="tool" data-k="vape" style="--ox:6px;--oy:10px;--r:0deg;margin:-10px 0 0 -6px">
     <div class="bob"><div class="spin"><img src="%%CURV%%" width="110" height="83" alt="" style="display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))"></div></div>
   </div>
-  <div class="tool off" data-k="perfume" style="--ox:28px;--oy:4px;--r:-14deg;margin:-4px 0 0 -28px">
-    <div class="bob"><div class="spin"><svg width="50" height="72" viewBox="0 0 70 100"><defs>
-      <linearGradient id="chr2" x1="0" x2="1"><stop offset="0" stop-color="#6a6e75"/><stop offset=".3" stop-color="#f5f7fa"/><stop offset=".6" stop-color="#8d939b"/><stop offset="1" stop-color="#d9dde3"/></linearGradient>
-      <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,.35)"/><stop offset=".18" stop-color="rgba(255,255,255,.06)"/><stop offset=".8" stop-color="rgba(255,255,255,.04)"/><stop offset="1" stop-color="rgba(255,255,255,.28)"/></linearGradient>
-      <linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,196,120,.55)"/><stop offset="1" stop-color="rgba(255,140,60,.75)"/></linearGradient></defs>
-      <rect x="27" y="0" width="16" height="11" rx="3" fill="url(#chr2)"/><circle cx="28.5" cy="5" r="1.4" fill="#222"/>
-      <rect x="31" y="10" width="8" height="8" fill="#9aa0a8"/>
-      <rect x="22" y="16" width="26" height="12" rx="2.5" fill="url(#chr2)"/>
-      <rect x="6" y="27" width="58" height="71" rx="11" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
-      <rect x="10" y="50" width="50" height="44" rx="8" fill="url(#lq)"/>
-      <rect x="6" y="27" width="58" height="71" rx="11" fill="url(#gl)"/>
-      <rect x="13" y="33" width="5" height="54" rx="2.5" fill="rgba(255,255,255,.45)"/></svg></div></div>
-  </div>
 </div>
 
 
@@ -291,7 +278,6 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  let k=0,W,H,dpr=Math.min(devicePixelRatio||1,2),P=[],mx=-99,my=-99,cx=-99,cy=-99,raf=0;
  const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener("resize",size);
  const swap=()=>{tools[k].classList.add("off");k=(k+1)%tools.length;tools[k].classList.remove("off")};
- setInterval(()=>{if(!document.hidden)swap()},9000);
  addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;if(cx<0){cx=mx;cy=my}cur.classList.add("on");
    cur.classList.toggle("big",!!e.target.closest("a,button,.row,.next,.char"));go()},{passive:true});
  document.addEventListener("mouseleave",()=>cur.classList.remove("on"));
