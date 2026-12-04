@@ -98,9 +98,18 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .ab .reach a{display:block;font-size:15px;margin-top:6px}
 .ab .reach a:hover{opacity:.6}
 /* personagens: olhos seguem o cursor, cabeça dá uma leve guinada */
-.chars{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1vw,18px);padding:clamp(48px,6vw,120px) 0;border-bottom:1px solid var(--hair);perspective:1400px}
-.char{margin:0;text-align:center}
-.head{position:relative;aspect-ratio:1;transform-style:preserve-3d;will-change:transform}
+.chars{display:flex;justify-content:center;gap:0;padding:clamp(24px,3vw,56px) 0 clamp(32px,4vw,72px);perspective:1400px}
+.char{margin:0 -2.5vw;text-align:center;width:min(36vw,560px)}
+/* experiências */
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:clamp(32px,4vw,72px) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.exp h3{font-weight:500;opacity:.55;margin-bottom:18px}
+.exp ul{list-style:none}
+.exp li{display:grid;grid-template-columns:1fr 1.6fr;gap:4px 18px;padding:14px 0;border-top:1px solid var(--hair)}
+.exp li b{font-weight:400;font-size:clamp(20px,1.7vw,30px);letter-spacing:-.02em;line-height:1.1}
+.exp li span{font-size:15px;line-height:1.35;align-self:center}
+.exp li i{font-style:normal;font-size:12px;opacity:.5;grid-column:1}
+.exp .pend{opacity:.4}
+.head{position:relative;aspect-ratio:1;will-change:transform;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
 .head .ly,.head .pup{position:absolute;display:block;pointer-events:none;user-select:none}
 .head .ly{inset:0;width:100%;height:100%}
 .head .pup{height:auto;will-change:transform}
@@ -117,7 +126,7 @@ footer a:hover{opacity:.6}
   .nav{grid-template-columns:1fr 1fr;row-gap:10px}.nav a:nth-child(n){justify-self:start}
   .row{grid-template-columns:1fr auto}.row .cl{grid-column:1/-1}
   .ph .cols,.ab{grid-template-columns:1fr}
-  .chars{grid-template-columns:1fr}.awards{grid-template-columns:1fr}
+  .chars{flex-direction:column;align-items:center}.char{width:80vw;margin:0}.exp{grid-template-columns:1fr}.awards{grid-template-columns:1fr}
   .peek{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -135,14 +144,17 @@ footer a:hover{opacity:.6}
   <section class="view" id="v-work"><ul class="list" id="list"></ul></section>
   <section class="view" id="v-project"></section>
   <section class="view" id="v-about">
-    <div class="slot hero-v"><span class="lb mono">Vídeo da dupla — entra com a identidade nova</span></div>
-    <div class="ab">
-      <div><h2>Creative Directors @ GUT São Paulo</h2><p>Together and in parallel, we've signed campaigns for Skol, Spaten, Heineken, New Balance, Zé Delivery, National Geographic and Natura, among others.</p></div>
-      <div class="reach"><div class="mono" style="opacity:.55">Reach out</div><a href="mailto:contato@flaviosalzer.com">contato@flaviosalzer.com</a><a href="mailto:contato@gabrielpadilha.com.br">contato@gabrielpadilha.com.br</a></div>
-    </div>
     <div class="chars">
       <figure class="char"><div class="head"><img class="ly" src="%%CH%%flavio-globos.webp" alt=""><img class="pup" src="%%CH%%flavio-pupila-esq.png" alt="" style="left:36.523%;top:51.807%;width:4.785%"><img class="pup" src="%%CH%%flavio-pupila-dir.png" alt="" style="left:59.521%;top:51.807%;width:4.785%"><img class="ly" src="%%CH%%flavio-rosto.webp" alt="Salzer"></div><figcaption class="mono">Salzer</figcaption></figure>
       <figure class="char"><div class="head"><img class="ly" src="%%CH%%padilha-globos.webp" alt=""><img class="pup" src="%%CH%%padilha-pupila-esq.png" alt="" style="left:36.279%;top:45.947%;width:5.225%"><img class="pup" src="%%CH%%padilha-pupila-dir.png" alt="" style="left:60.840%;top:45.947%;width:5.225%"><img class="ly" src="%%CH%%padilha-rosto.webp" alt="Padilha"></div><figcaption class="mono">Padilha</figcaption></figure>
+    </div>
+    <div class="exp">
+      <div><h3 class="mono">Salzer — Experience</h3><ul><li><b>GUT</b><span>ACD → Creative Director</span><i>São Paulo</i></li><li><b>LePub</b><span>Creative Director</span><i>São Paulo</i></li><li><b>Africa</b><span>Associate Creative Director</span><i>São Paulo</i></li><li><b>GUT</b><span>Sr Art Director</span><i>São Paulo</i></li><li><b>DPZ</b><span>Sr Art Director</span><i>São Paulo</i></li><li><b>Mutato</b><span>Art Director → Sr Art Director</span><i>São Paulo</i></li><li><b>Delantero</b><span>Head of Art, ACD</span><i>Fortaleza</i></li><li><b>Art&amp;C</b><span>Art Director → Sr Art Director → Creative Lead</span><i>Natal</i></li></ul></div>
+      <div><h3 class="mono">Padilha — Experience</h3><ul class="pend"><li><b>Em breve</b><span>Experiências do Padilha (LinkedIn, a partir de Ogilvy Brasil)</span><i></i></li></ul></div>
+    </div>
+    <div class="ab">
+      <div><h2>Creative Directors @ GUT São Paulo</h2><p>Together and in parallel, we've signed campaigns for Skol, Spaten, Heineken, New Balance, Zé Delivery, National Geographic and Natura, among others.</p></div>
+      <div class="reach"><div class="mono" style="opacity:.55">Reach out</div><a href="mailto:contato@flaviosalzer.com">contato@flaviosalzer.com</a><a href="mailto:contato@gabrielpadilha.com.br">contato@gabrielpadilha.com.br</a></div>
     </div>
     <div class="awards"><h3 class="hd">Awards & Recognition</h3>%%AWARDS%%</div>
   </section>
