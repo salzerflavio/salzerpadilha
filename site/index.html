@@ -186,7 +186,8 @@ footer a:hover{opacity:.6}
 .loadbar.done{opacity:0}
 html.loading,html.loading body{overflow:hidden}
 .hv{opacity:0;transition:opacity .8s ease}
-html.ready .hv{opacity:1}
+html.ready .hv{opacity:var(--fo,1)}
+.hv video,.hv canvas{filter:brightness(var(--fb,1))}
 .btt{display:flex;flex-direction:column;align-items:center;gap:6px;animation:hintp 2.4s ease-in-out infinite}
 .btt .ar{font-size:18px;animation:hintup 1.2s cubic-bezier(.4,0,.2,1) infinite}
 footer{align-items:flex-end}
@@ -453,6 +454,11 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  let q=0;const run=()=>{q=0;if(!document.body.classList.contains("about"))return;const vh=innerHeight;
    els.forEach(([e,k])=>{const r=e.getBoundingClientRect(),c=r.top+r.height/2-vh/2;if(r.bottom<-200||r.top>vh+200)return;e.style.translate=`0 ${(-c*k).toFixed(1)}px`})};
  addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});addEventListener("hashchange",()=>setTimeout(run,80));run()}
+
+/* home: o vídeo vai apagando conforme desce pra lista */
+{const hv=$(".hv");let q=0;const run=()=>{q=0;if(!document.body.classList.contains("home"))return;const H=innerHeight,f=Math.min(1,Math.max(0,scrollY/(H*.85)));
+  hv.style.setProperty("--fo",(1-f*f*.98).toFixed(3));hv.style.setProperty("--fb",(1-f*.55).toFixed(3))};
+ addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});addEventListener("hashchange",()=>setTimeout(run,60));run()}
 
 /* revelação no scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
