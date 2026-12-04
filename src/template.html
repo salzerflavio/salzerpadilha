@@ -24,6 +24,7 @@ body.home .top{position:absolute;left:0;right:0;top:0;z-index:5;pointer-events:n
 body.home .top a{pointer-events:auto}
 .hero{display:none;align-items:center;justify-content:center;padding:var(--wmh,0px) 0 var(--navh,0px)}
 body.home .hero{display:flex}
+body.about .top{display:none}
 .hero video{width:min(100%,calc((100svh - var(--wmh,0px) - var(--navh,0px)) * 1.7778));height:auto;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
 .wm{display:block;position:relative;width:100%;aspect-ratio:3839/586;overflow:hidden}
 .wm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.1s cubic-bezier(.7,0,.2,1),filter 1.1s cubic-bezier(.7,0,.2,1),opacity 1.1s}
@@ -104,7 +105,9 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .char{margin:0 -2.5vw;text-align:center;width:min(36vw,560px)}
 /* experiências */
 .exp{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:clamp(32px,4vw,72px) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.exp h3{font-weight:500;opacity:.55;margin-bottom:18px}
+.exp h3.nm{font-weight:400;font-size:clamp(40px,5.2vw,100px);line-height:1;letter-spacing:-.04em;margin-bottom:clamp(18px,2vw,32px)}
+.exp h4{font-weight:500;opacity:.55;margin-bottom:14px}
+.chrome{font-style:normal;font-weight:500;background:linear-gradient(178deg,#fff 0%,#eef1f5 16%,#9aa1aa 34%,#30343a 49%,#5b6068 53%,#dfe3e9 64%,#fff 71%,#858b94 86%,#cfd4db 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 .6px rgba(255,255,255,.55)) drop-shadow(0 3px 10px rgba(0,0,0,.7));padding:0 .04em}
 .exp ul{list-style:none}
 .exp li{display:grid;grid-template-columns:1fr 1.6fr;gap:4px 18px;padding:14px 0;border-top:1px solid var(--hair)}
 .exp li b{font-weight:400;font-size:clamp(20px,1.7vw,30px);letter-spacing:-.02em;line-height:1.1}
@@ -167,8 +170,8 @@ footer a:hover{opacity:.6}
       <figure class="char"><div class="head"><img class="ly" src="%%CH%%padilha-globos.webp" alt=""><img class="pup" src="%%CH%%padilha-pupila-esq.png" alt="" style="left:36.279%;top:45.947%;width:5.225%"><img class="pup" src="%%CH%%padilha-pupila-dir.png" alt="" style="left:60.840%;top:45.947%;width:5.225%"><img class="ly" src="%%CH%%padilha-rosto.webp" alt="Padilha"></div><figcaption class="mono">Padilha</figcaption></figure>
     </div>
     <div class="exp">
-      <div><h3 class="mono">Salzer — Experience</h3><ul><li><b>GUT</b><span>ACD → Creative Director</span><i>São Paulo</i></li><li><b>LePub</b><span>Creative Director</span><i>São Paulo</i></li><li><b>Africa</b><span>Associate Creative Director</span><i>São Paulo</i></li><li><b>GUT</b><span>Sr Art Director</span><i>São Paulo</i></li><li><b>DPZ</b><span>Sr Art Director</span><i>São Paulo</i></li><li><b>Mutato</b><span>Art Director → Sr Art Director</span><i>São Paulo</i></li><li><b>Delantero</b><span>Head of Art, ACD</span><i>Fortaleza</i></li><li><b>Art&amp;C</b><span>Art Director → Sr Art Director → Creative Lead</span><i>Natal</i></li></ul></div>
-      <div><h3 class="mono">Padilha — Experience</h3><ul><li><b>GUT</b><span>ACD → Creative Director</span><i>São Paulo</i></li><li><b>ESL FACEIT Group</b><span>Senior Creative Strategist</span><i>Berlin</i></li><li><b>AKQA</b><span>Senior Creative Copywriter</span><i>Berlin</i></li><li><b>Grey</b><span>Creative Copywriter</span><i>São Paulo</i></li><li><b>National Geographic</b><span>Creative Copywriter</span><i>São Paulo</i></li><li><b>Ogilvy</b><span>Assistant Art Director → Jr. Creative Copywriter</span><i>Rio de Janeiro</i></li></ul></div>
+      <div><h3 class="nm">Flavio <em class="chrome">Salzer</em></h3><h4 class="mono">Experience</h4><ul><li><b>GUT</b><span>ACD → Creative Director</span><i>São Paulo</i></li><li><b>LePub</b><span>Creative Director</span><i>São Paulo</i></li><li><b>Africa</b><span>Associate Creative Director</span><i>São Paulo</i></li><li><b>GUT</b><span>Sr Art Director</span><i>São Paulo</i></li><li><b>DPZ</b><span>Sr Art Director</span><i>São Paulo</i></li><li><b>Mutato</b><span>Art Director → Sr Art Director</span><i>São Paulo</i></li><li><b>Delantero</b><span>Head of Art, ACD</span><i>Fortaleza</i></li><li><b>Art&amp;C</b><span>Art Director → Sr Art Director → Creative Lead</span><i>Natal</i></li></ul></div>
+      <div><h3 class="nm">Gabriel <em class="chrome">Padilha</em></h3><h4 class="mono">Experience</h4><ul><li><b>GUT</b><span>ACD → Creative Director</span><i>São Paulo</i></li><li><b>ESL FACEIT Group</b><span>Senior Creative Strategist</span><i>Berlin</i></li><li><b>AKQA</b><span>Senior Creative Copywriter</span><i>Berlin</i></li><li><b>Grey</b><span>Creative Copywriter</span><i>São Paulo</i></li><li><b>National Geographic</b><span>Creative Copywriter</span><i>São Paulo</i></li><li><b>Ogilvy</b><span>Assistant Art Director → Jr. Creative Copywriter</span><i>Rio de Janeiro</i></li></ul></div>
     </div>
     <div class="ab">
       <div><h2>Creative Directors @ GUT São Paulo</h2><p>Together and in parallel, we've signed campaigns for Skol, Spaten, Heineken, New Balance, Zé Delivery, National Geographic and Natura, among others.</p></div>
@@ -309,7 +312,7 @@ function route(h){
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));peek.classList.remove("on");
   let v="work";
   if(h.startsWith("#p/")){project(h.slice(3));v="project"}else if(h==="#about")v="about";
-  $("#v-"+v).classList.add("on");document.body.classList.toggle("home",v==="work");
+  $("#v-"+v).classList.add("on");document.body.classList.toggle("home",v==="work");document.body.classList.toggle("about",v==="about");setH&&setH();
   document.querySelectorAll(".nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="project"&&a.dataset.v==="work")));
   scrollTo(0,0)}
 const setH=()=>{const r=document.documentElement.style;r.setProperty("--wmh",$(".top").offsetHeight+"px");r.setProperty("--navh",$(".nav").offsetHeight+"px")};addEventListener("resize",setH);setH();
