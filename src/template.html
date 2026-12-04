@@ -47,7 +47,7 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 @keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ===== lista de trabalhos (igual ao portfolio do Flavio): a linha no centro abre, o nome aparece atrás da imagem ===== */
-.list{list-style:none;padding:clamp(24px,3vw,48px) 0 clamp(48px,6vw,96px)}
+.list{list-style:none;padding:0 0 clamp(48px,6vw,96px)}
 .prow{display:block;position:relative;height:var(--h,16vh);opacity:var(--o,1);border-top:1px solid var(--hair);overflow:hidden;contain:layout paint;cursor:pointer}
 .prow:last-child{border-bottom:1px solid var(--hair)}
 .pr-meta{position:absolute;top:9px;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;line-height:1.2}
@@ -380,7 +380,7 @@ function project(slug){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);gl.viewport(0,0,cv.width,cv.height)};
   addEventListener("resize",fit);
-  const draw=()=>{if(v.readyState>=2&&document.body.classList.contains("home")){if(!cv.width)fit();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+  const draw=()=>{if(v.readyState>=2&&document.body.classList.contains("home")){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(Math.abs(cv.width-Math.round(r.width*d))>2)fit();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
   if(v.requestVideoFrameCallback){const f=()=>{draw();v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}else{const f=()=>{draw();requestAnimationFrame(f)};requestAnimationFrame(f)}
   addEventListener("hashchange",()=>setTimeout(()=>{fit();v.play().catch(()=>{})},50));
  }}
