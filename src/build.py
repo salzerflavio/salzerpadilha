@@ -68,7 +68,7 @@ awards_html = ''.join(
 page = open(f'{ROOT}/template.html').read()
 for k, v in {'%%FONT_R%%': FONT_R, '%%FONT_M%%': FONT_M, '%%WM1%%': WM1, '%%WM2%%': WM2,
              '%%B_LION%%': BADGE['lion'], '%%B_EFFIE%%': BADGE['effie'], '%%B_CLUBE%%': BADGE['clube'],
-             '%%AWARDS%%': awards_html, '%%HERO%%': HERO, '%%CH%%': CH, '%%WMP%%': CH.replace('chars/',''), '%%CURV%%': CH.replace('chars/','cursor-vape.png'), '%%HERO_P%%': HERO_P, '%%DATA%%': json.dumps(DATA, ensure_ascii=False).replace('</', '<\\/')}.items():
+             '%%AWARDS%%': awards_html, '%%HERO%%': HERO, '%%HEROM%%': HERO.replace('home-stack.mp4','home-stack-m.mp4'), '%%CH%%': CH, '%%WMP%%': CH.replace('chars/',''), '%%CURV%%': CH.replace('chars/','cursor-vape.png'), '%%HERO_P%%': HERO_P, '%%DATA%%': json.dumps(DATA, ensure_ascii=False).replace('</', '<\\/')}.items():
     page = page.replace(k, v)
 os.makedirs(f'{ROOT}/site', exist_ok=True)
 out = f'{ROOT}/site/index.html' if MODE == 'local' else f'{ROOT}/site/preview.html'

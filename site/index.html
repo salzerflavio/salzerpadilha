@@ -32,11 +32,11 @@ body.about .top{display:none}
 .wm{display:block;position:relative;width:100%;aspect-ratio:3839/586}
 .wm .wp{position:absolute;top:0;height:100%;max-width:none;will-change:transform,filter}
 .nav{display:grid;grid-template-columns:repeat(4,1fr);margin:0 var(--pad);padding:clamp(16px,1.6vw,28px) 0;border-bottom:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(20px,1.9vw,34px);line-height:1;letter-spacing:-.01em;position:sticky;top:0;z-index:30;color:#fff;transition:background .35s,border-color .35s}
-.nav.solid{background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin-left:0;margin-right:0;padding-left:var(--pad);padding-right:var(--pad)}
+.nav.solid{}
 body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0px))}
-.nav a{opacity:.7}
-.nav a{opacity:.55;transition:opacity .25s}
-.nav a:hover,.nav a.on{opacity:1}
+
+.nav a{opacity:1;transition:opacity .25s}
+.nav a:hover{opacity:.6}.nav a.on{opacity:1}
 .nav a:nth-child(2){justify-self:start}
 .nav a:nth-child(3){justify-self:start}
 .nav a:nth-child(4){justify-self:end}
@@ -131,6 +131,14 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .panel li b{font-weight:400;font-size:clamp(20px,1.7vw,30px);letter-spacing:-.02em;line-height:1.1}
 .panel li span{font-size:15px;line-height:1.35;align-self:center}
 .panel li i{font-style:normal;font-size:12px;opacity:.5;grid-column:1}
+/* about em movimento: itens entram em cascata */
+.panel li,.panel h3,.panel h4{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.stage[data-open=flavio] .panel[data-for=flavio] :is(li,h3,h4),.stage[data-open=padilha] .panel[data-for=padilha] :is(li,h3,h4){opacity:1;transform:none}
+.panel h3{transition-delay:.45s}.panel h4{transition-delay:.55s}
+.ab>*,.awards .hd,.aw{opacity:0;transform:translateY(48px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.ab>.in,.awards .hd.in,.aw.in{opacity:1;transform:none}
+.aw li{opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.aw.in li{opacity:.75;transform:none}
 /* experiências */
 .exp{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:clamp(32px,4vw,72px) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .exp h3.nm{font-weight:400;font-size:clamp(40px,5.2vw,100px);line-height:1;letter-spacing:-.04em;margin-bottom:clamp(18px,2vw,32px)}
@@ -164,6 +172,13 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 
 footer{display:flex;justify-content:space-between;padding:clamp(20px,2vw,32px) var(--pad);border-top:1px solid var(--hair);opacity:.55}
 footer a:hover{opacity:.6}
+/* barra de carregamento (igual ao portfolio do Flavio): segura o scroll até o vídeo estar inteiro */
+.loadbar{position:fixed;top:0;left:0;right:0;height:2px;z-index:10000;pointer-events:none;transition:opacity .5s .1s}
+.loadbar i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.loadbar.done{opacity:0}
+html.loading,html.loading body{overflow:hidden}
+.hv{opacity:0;transition:opacity .8s ease}
+html.ready .hv{opacity:1}
 .btt{display:flex;flex-direction:column;align-items:center;gap:6px;animation:hintp 2.4s ease-in-out infinite}
 .btt .ar{font-size:18px;animation:hintup 1.2s cubic-bezier(.4,0,.2,1) infinite}
 footer{align-items:flex-end}
@@ -196,6 +211,8 @@ footer{align-items:flex-end}
   .stage .char{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;width:100%;pointer-events:none}
   .panel{position:relative;left:auto!important;right:auto!important;width:auto;opacity:1!important;transform:none!important;pointer-events:auto;justify-content:flex-start;padding:8px 0 32px}
   .panel .x,.hint{display:none}
+  .panel li,.panel h3,.panel h4{opacity:0;transform:translateY(22px)}
+  .panel .in{opacity:1!important;transform:none!important}
   .panel h3.nm{font-size:clamp(22px,6.4vw,30px);margin-bottom:12px}
   .panel li{grid-template-columns:1fr;gap:2px;padding:9px 0}
   .panel li b{font-size:16px}.panel li span{font-size:12px}.panel li i{font-size:10px}.awards{grid-template-columns:1fr}
@@ -209,7 +226,7 @@ footer{align-items:flex-end}
   <a class="wm" href="#/" aria-label="Salzer & Padilha"><img class="wp wp-salzer" src="img/wm-salzer.png" alt="" style="left:0.0000%;width:41.8599%"><img class="wp wp-padilha" src="img/wm-padilha.png" alt="" style="left:51.9667%;width:48.0333%"><img class="wp wp-amp" src="img/wm-amp.png" alt="" style="left:38.5517%;width:13.8317%"></a>
 
 </header>
-<section class="hero" id="hero"><div class="hv"><video id="hvid" src="img/home-stack.mp4" poster="img/home-stack.jpg" muted loop playsinline autoplay preload="auto"></video><canvas id="hfront" aria-hidden="true"></canvas></div></section>
+<section class="hero" id="hero"><div class="hv"><video id="hvid" data-src="img/home-stack.mp4" data-src-m="img/home-stack-m.mp4" muted loop playsinline preload="none"></video><canvas id="hfront" aria-hidden="true"></canvas></div></section>
 <nav class="nav"><a href="#/" data-v="work">Work</a><a href="#about" data-v="about">About</a><a href="https://flaviosalzer.com" target="_blank" rel="noopener">Flavio</a><a href="https://www.linkedin.com/in/gabrielpadilha" target="_blank" rel="noopener">Padilha</a></nav>
 
 <main>
@@ -330,6 +347,24 @@ function project(slug){
 
 
 
+/* carregamento: baixa o vídeo inteiro antes de liberar o scroll, pra ele já começar liso */
+{const root=document.documentElement,bar=document.createElement("div");bar.className="loadbar";bar.innerHTML="<i></i>";document.body.appendChild(bar);
+ const fill=bar.firstChild,v=$("#hvid");root.classList.add("loading");
+ let shown=.04,target=.04,finished=false,vp=0,other=0;
+ const upd=()=>{target=Math.max(target,.04+.96*(vp*.85+other*.15))};
+ const tick=()=>{shown+=(target-shown)*.15;fill.style.transform=`scaleX(${shown})`;if(!finished)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ const mob=matchMedia("(max-width:800px)").matches,url=mob?v.dataset.srcM:v.dataset.src;
+ const getVideo=async()=>{try{const r=await fetch(url);const len=+r.headers.get("content-length")||0;
+     if(!r.body||!len){const b=await r.blob();vp=1;upd();return URL.createObjectURL(b)}
+     const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;vp=got/len;upd()}
+     return URL.createObjectURL(new Blob(parts,{type:"video/mp4"}))}catch(e){vp=1;upd();return url}};
+ const imgs=[...document.querySelectorAll(".wm img,.head img")];let n=0;
+ const others=Promise.all([document.fonts?document.fonts.ready:0,...imgs.map(im=>(im.complete?Promise.resolve():new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true})})).then(()=>{n++;other=n/imgs.length;upd()}))]);
+ const vid=getVideo().then(src=>new Promise(res=>{v.src=src;v.load();const ok=()=>{v.play().catch(()=>{});res()};v.addEventListener("canplaythrough",ok,{once:true});v.addEventListener("error",res,{once:true})}));
+ const finish=()=>{if(finished)return;finished=true;fill.style.transition="transform .35s ease-out";fill.style.transform="scaleX(1)";
+   setTimeout(()=>{bar.classList.add("done");root.classList.remove("loading");root.classList.add("ready");v.play().catch(()=>{})},380);setTimeout(()=>bar.remove(),1300)};
+ Promise.race([Promise.all([vid,others]),new Promise(r=>setTimeout(r,20000))]).then(()=>setTimeout(finish,150))}
+
 /* home: o vídeo vem empilhado (cor em cima, máscara embaixo). Atrás da logo toca o vídeo inteiro (com brilhos);
    na frente da logo um canvas desenha só o recorte, então a cabeça passa por cima das letras. */
 {const v=$("#hvid"),cv=$("#hfront");const gl=cv&&cv.getContext("webgl",{premultipliedAlpha:true,alpha:true});
@@ -361,7 +396,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
    const hit=e.target.closest("a,button,.row,.next,.char,[role=button]");cur.classList.toggle("big",!!hit);
    if(hit&&hit!==lastHit){wisp();cur.classList.remove("wig");void cur.offsetWidth;cur.classList.add("wig");clearTimeout(wt);wt=setTimeout(()=>cur.classList.remove("wig"),600)}lastHit=hit;go()},{passive:true});
  let lastHit=null,wt=0;
- function wisp(){let n=0;const t=setInterval(()=>{for(let i=0;i<2;i++)P.push({t:"s",x:mx+R(-1,1),y:my+R(-1,1),vx:R(-.8,.3),vy:R(-1.6,-.6),r:R(1,2.2),g:R(.1,.3),a:R(.04,.08),l:0,L:R(60,110),w:R(0,6.28),q:R(.5,1.4),fq:R(.04,.09)});if(++n>6)clearInterval(t);go()},26)}
+ function wisp(){let n=0;const t=setInterval(()=>{for(let i=0;i<4;i++)P.push({t:"s",x:mx+R(-1.5,1.5),y:my+R(-1.5,1.5),vx:R(-1.1,.5),vy:R(-2,-.7),r:R(1.6,3.4),g:R(.2,.5),a:R(.06,.12),l:0,L:R(90,150),w:R(0,6.28),q:R(.6,1.6),fq:R(.04,.09)});if(++n>10)clearInterval(t);go()},24)}
  document.addEventListener("mouseleave",()=>cur.classList.remove("on"));
  addEventListener("blur",()=>cur.classList.remove("on"));
  const R=(a,b)=>a+Math.random()*(b-a);
@@ -396,6 +431,13 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  st.addEventListener("keydown",e=>{const c=e.target.closest(".char");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}});
  addEventListener("keydown",e=>{if(e.key==="Escape")set(null)});
  addEventListener("hashchange",()=>set(null))}}
+
+/* about: cascata nas listas e revelação no scroll */
+{document.querySelectorAll(".panel").forEach(pn=>pn.querySelectorAll("li").forEach((li,i)=>li.style.transitionDelay=(.6+i*.06)+"s"));
+ document.querySelectorAll(".aw").forEach((aw,j)=>{aw.style.transitionDelay=(j%3*.12)+"s";aw.querySelectorAll("li").forEach((li,i)=>li.style.transitionDelay=(.25+j%3*.12+i*.05)+"s")});
+ const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
+ document.querySelectorAll(".ab>*,.awards .hd,.aw").forEach(el=>ob.observe(el));
+ if(matchMedia("(max-width:800px)").matches){document.querySelectorAll(".panel li,.panel h3,.panel h4").forEach((el,i)=>{el.style.transitionDelay=(i%4*.05)+"s";ob.observe(el)})}}
 
 /* revelação no scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
