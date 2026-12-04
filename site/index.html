@@ -19,10 +19,12 @@ img,video,iframe{display:block;max-width:100%}
 /* ===== topo: assinatura full width que troca a ordem dos nomes sozinha ===== */
 .top{position:relative;z-index:5;padding:var(--pad) var(--pad) clamp(14px,1.4vw,24px)}
 .hero{display:none;width:100%;height:100vh;height:100svh;min-height:360px;background:#000;overflow:hidden}
-body.home .hero{display:block}
+
 body.home .top{position:absolute;left:0;right:0;top:0;z-index:5;pointer-events:none}
 body.home .top a{pointer-events:auto}
-.hero video{width:100%;height:100%;object-fit:cover}
+.hero{display:none;align-items:center;justify-content:center;padding:var(--wmh,0px) 0 var(--navh,0px)}
+body.home .hero{display:flex}
+.hero video{width:min(100%,calc((100svh - var(--wmh,0px) - var(--navh,0px)) * 1.7778));height:auto;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
 .wm{display:block;position:relative;width:100%;aspect-ratio:3839/586;overflow:hidden}
 .wm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.1s cubic-bezier(.7,0,.2,1),filter 1.1s cubic-bezier(.7,0,.2,1),opacity 1.1s}
 .wm img.out{transform:translateY(-104%);filter:blur(6px);opacity:.3}
