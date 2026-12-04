@@ -171,10 +171,10 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .head.drag{animation:puffy 2.35s cubic-bezier(.45,0,.3,1)}
 @keyframes puffy{0%{scale:1 1;translate:0 0}38%{scale:1.035 1.045;translate:0 -1.2%}52%{scale:1.04 1.05;translate:0 -1.4%}75%{scale:.985 .975;translate:0 .4%}100%{scale:1 1;translate:0 0}}
 /* expressões: tragando / baforando */
-.head .exv{opacity:0;transition:opacity .25s ease;mix-blend-mode:screen;object-fit:cover}
-.head .ly:not(.exv),.head .pup,.head .spk{transition:opacity .25s ease}
+.head .exv{opacity:0;transition:opacity .6s ease;mix-blend-mode:screen;object-fit:cover}
+.head .ly:not(.exv),.head .pup,.head .spk{transition:opacity 0s}
 .head[data-ex] .exv{opacity:1}
-.head[data-ex] .ly:not(.exv),.head[data-ex] .pup,.head[data-ex] .spk{opacity:0!important}
+.head[data-ex] .ly:not(.exv),.head[data-ex] .pup,.head[data-ex] .spk{opacity:0!important;transition:opacity 0s .65s}
 #cur.gone{opacity:0!important;transition:opacity .3s}
 /* respiração: sobe e desce de leve, sem parar */
 .head{animation:breathe 4.8s ease-in-out infinite}
