@@ -455,23 +455,27 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
 
 /* about: clicou na cabeça, abre a experiência */
 {const st=$("#stage");if(st){const set=w=>{if(w)st.dataset.open=w;else delete st.dataset.open};
- st.addEventListener("click",e=>{const c=e.target.closest(".char"),x=e.target.closest(".x");
-   if(x)return set(null);if(!c)return;const w=c.dataset.who;
-   if(st.dataset.open===w)return set(null);
-   const V=window.__vape,narrow=matchMedia("(max-width:800px)").matches;if(!V||busy)return narrow?null:set(w);
-   // a cabeça pega o vape: o cursor voa até a boca e some, e toca o vídeo da tragada (4s) enquanto a experiência abre
+ // a cabeça pega o vape: o cursor voa até a boca e some, e toca o vídeo da tragada (4s) enquanto a experiência abre ou fecha
+ let busy=false;
+ const smoke=(w,after)=>{const c=st.querySelector(`.char[data-who=${w}]`),V=window.__vape,narrow=matchMedia("(max-width:800px)").matches;
+   if(!V||busy||!c){after&&after();return}
    busy=true;const head=c.querySelector(".head"),cur=$("#cur"),vid=head.querySelector(".exv");
    const M={flavio:[.525,.725],padilha:[.494,.681]}[w];
    const mouth=()=>{const r=head.getBoundingClientRect();return{x:r.left+r.width*M[0],y:r.top+r.height*M[1]}};
-   const end=()=>{delete head.dataset.ex;V.release();cur.classList.remove("gone");busy=false};
+   const end=()=>{if(!busy)return;delete head.dataset.ex;V.release();cur.classList.remove("gone");busy=false};
    V.grab(mouth);
    setTimeout(()=>{cur.classList.add("gone");try{vid.currentTime=0}catch(e){}
      vid.play().then(()=>{head.dataset.ex="v"}).catch(()=>{});
-     vid.onended=end;setTimeout(()=>{if(busy)end()},6000)},320);
-   if(!narrow)setTimeout(()=>set(w),1100)});
- let busy=false;
+     vid.onended=end;setTimeout(end,6000)},320);
+   if(after&&!narrow)setTimeout(after,1100)};
+ const close=()=>{const w=st.dataset.open;if(!w)return;smoke(w,()=>set(null))};
+ st.addEventListener("click",e=>{const c=e.target.closest(".char"),x=e.target.closest(".x");
+   if(x)return close();if(!c||busy)return;const w=c.dataset.who;
+   if(st.dataset.open===w)return close();
+   const narrow=matchMedia("(max-width:800px)").matches;
+   smoke(w,narrow?null:()=>set(w))});
  st.addEventListener("keydown",e=>{const c=e.target.closest(".char");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}});
- addEventListener("keydown",e=>{if(e.key==="Escape")set(null)});
+ addEventListener("keydown",e=>{if(e.key==="Escape")close()});
  addEventListener("hashchange",()=>set(null))}}
 
 /* about: cascata nas listas e revelação no scroll */
