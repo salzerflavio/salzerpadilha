@@ -226,7 +226,7 @@ footer{align-items:flex-end}
   .row{grid-template-columns:1fr auto}.row .cl{grid-column:1/-1}
   .ph .cols,.ab{grid-template-columns:1fr}
   .stage{height:auto;min-height:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start;padding-top:12px}
-  .stage .char{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;width:100%;pointer-events:none}
+  .stage .char{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;width:100%}
   .panel{position:relative;left:auto!important;right:auto!important;width:auto;opacity:1!important;transform:none!important;pointer-events:auto;justify-content:flex-start;padding:8px 0 32px}
   .panel .x,.hint{display:none}
   .panel li,.panel h3,.panel h4{opacity:0;transform:translateY(22px)}
@@ -452,7 +452,11 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  st.addEventListener("click",e=>{const c=e.target.closest(".char"),x=e.target.closest(".x");
    if(x)return set(null);if(!c)return;const w=c.dataset.who;
    if(st.dataset.open===w)return set(null);
-   const V=window.__vape;if(!V||busy||matchMedia("(max-width:800px)").matches)return set(w);
+   const V=window.__vape,narrow=matchMedia("(max-width:800px)").matches;if(!V||busy)return narrow?null:set(w);
+   if(narrow){busy=true;const head=c.querySelector(".head"),M={flavio:[.525,.725],padilha:[.494,.681]}[w];
+     const mouth=()=>{const r=head.getBoundingClientRect();return{x:r.left+r.width*M[0],y:r.top+r.height*M[1]}};
+     V.grab(mouth);head.classList.add("drag");setTimeout(()=>V.exhale(mouth,w==="flavio"?.6:-.6,1300),380);
+     setTimeout(()=>{head.classList.remove("drag");V.release();busy=false},1800);return}
    // a cabeça "pega" o vape, dá uma tragada e solta a fumaça enquanto abre a experiência
    busy=true;const head=c.querySelector(".head"),M={flavio:[.525,.725],padilha:[.494,.681]}[w];
    const mouth=()=>{const r=head.getBoundingClientRect();return{x:r.left+r.width*M[0],y:r.top+r.height*M[1]}};
