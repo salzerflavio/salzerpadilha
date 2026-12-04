@@ -168,14 +168,14 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .head .ly{inset:0;width:100%;height:100%}
 .head .pup{height:auto;will-change:transform}
 .head.drag .ly,.head.drag .pup{transition:none}
-.head.drag{animation:drag .42s ease-in-out,breathe 4.8s ease-in-out infinite .42s}
-@keyframes drag{0%{scale:1 1}55%{scale:1.035 .985}100%{scale:1 1}}
+.head.drag{animation:puffy 2.35s cubic-bezier(.45,0,.3,1)}
+@keyframes puffy{0%{scale:1 1;translate:0 0}38%{scale:1.035 1.045;translate:0 -1.2%}52%{scale:1.04 1.05;translate:0 -1.4%}75%{scale:.985 .975;translate:0 .4%}100%{scale:1 1;translate:0 0}}
 /* expressões: tragando / baforando */
-.head .ex{opacity:0;transition:opacity .16s ease}
-.head .ly:not(.ex),.head .pup,.head .spk{transition:opacity .16s ease}
+.head .ex{opacity:0;transition:opacity .42s ease-in-out}
+.head .ly:not(.ex),.head .pup,.head .spk{transition:opacity .42s ease-in-out}
 .head[data-ex=t] .ex-t,.head[data-ex=b] .ex-b{opacity:1}
 .head[data-ex] .ly:not(.ex),.head[data-ex] .pup,.head[data-ex] .spk{opacity:0!important}
-#cur.gone{opacity:0!important;transition:opacity .12s}
+#cur.gone{opacity:0!important;transition:opacity .3s}
 /* respiração: sobe e desce de leve, sem parar */
 .head{animation:breathe 4.8s ease-in-out infinite}
 .char[data-who=padilha] .head{animation-duration:5.4s;animation-delay:-1.7s}
@@ -464,8 +464,8 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
    const P={flavio:{t:[.518,.719],b:[.512,.762]},padilha:{t:[.494,.67],b:[.488,.674]}}[w];
    const at=k=>()=>{const r=head.getBoundingClientRect();return{x:r.left+r.width*P[k][0],y:r.top+r.height*P[k][1]}};
    V.grab(at("t"));head.classList.add("drag");
-   setTimeout(()=>{cur.classList.add("gone");head.dataset.ex="t"},380);
-   setTimeout(()=>{head.dataset.ex="b";if(!narrow)set(w);V.exhale(at("b"),w==="flavio"?1:-1,1500)},1050);
+   setTimeout(()=>{cur.classList.add("gone");head.dataset.ex="t"},300);
+   setTimeout(()=>{head.dataset.ex="b";if(!narrow)set(w);setTimeout(()=>V.exhale(at("b"),w==="flavio"?1:-1,1500),180)},1150);
    setTimeout(()=>{delete head.dataset.ex;head.classList.remove("drag");V.release();cur.classList.remove("gone");busy=false},2350)});
  let busy=false;
  st.addEventListener("keydown",e=>{const c=e.target.closest(".char");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}});
