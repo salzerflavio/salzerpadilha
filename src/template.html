@@ -170,6 +170,12 @@ body.home .nav{border-bottom-color:transparent;margin-top:calc(-1 * var(--navh,0
 .head.drag .ly,.head.drag .pup{transition:none}
 .head.drag{animation:drag .42s ease-in-out,breathe 4.8s ease-in-out infinite .42s}
 @keyframes drag{0%{scale:1 1}55%{scale:1.035 .985}100%{scale:1 1}}
+/* expressões: tragando / baforando */
+.head .ex{opacity:0;transition:opacity .16s ease}
+.head .ly:not(.ex),.head .pup,.head .spk{transition:opacity .16s ease}
+.head[data-ex=t] .ex-t,.head[data-ex=b] .ex-b{opacity:1}
+.head[data-ex] .ly:not(.ex),.head[data-ex] .pup,.head[data-ex] .spk{opacity:0!important}
+#cur.gone{opacity:0!important;transition:opacity .12s}
 /* respiração: sobe e desce de leve, sem parar */
 .head{animation:breathe 4.8s ease-in-out infinite}
 .char[data-who=padilha] .head{animation-duration:5.4s;animation-delay:-1.7s}
@@ -252,8 +258,8 @@ footer{align-items:flex-end}
   <section class="view" id="v-project"></section>
   <section class="view" id="v-about">
     <div class="stage" id="stage">
-      <figure class="char" data-who="flavio" tabindex="0" role="button" aria-label="Flavio Salzer"><div class="head"><img class="ly" src="%%CH%%flavio-globos.webp" alt=""><img class="pup" src="%%CH%%flavio-pupila-esq.png" alt="" style="left:36.523%;top:51.807%;width:4.785%"><img class="pup" src="%%CH%%flavio-pupila-dir.png" alt="" style="left:59.521%;top:51.807%;width:4.785%"><img class="ly" src="%%CH%%flavio-rosto.webp" alt="Salzer"><i class="spk" style="left:23.24%;top:72.10%;animation-delay:-4.6s;width:6%"></i><i class="spk" style="left:78.66%;top:36.82%;animation-delay:-0.00s"></i><i class="spk" style="left:21.34%;top:37.94%;animation-delay:-2.87s"></i><i class="spk" style="left:79.44%;top:58.64%;animation-delay:-4.71s"></i><i class="spk" style="left:71.19%;top:17.92%;animation-delay:-6.35s"></i><i class="spk" style="left:26.27%;top:18.99%;animation-delay:-1.43s"></i></div></figure>
-      <figure class="char" data-who="padilha" tabindex="0" role="button" aria-label="Gabriel Padilha"><div class="head"><img class="ly" src="%%CH%%padilha-globos.webp" alt=""><img class="pup" src="%%CH%%padilha-pupila-esq.png" alt="" style="left:36.279%;top:45.947%;width:5.225%"><img class="pup" src="%%CH%%padilha-pupila-dir.png" alt="" style="left:60.840%;top:45.947%;width:5.225%"><img class="ly" src="%%CH%%padilha-rosto.webp" alt="Padilha"><i class="spk" style="left:75.15%;top:42.33%;animation-delay:-1.02s"></i><i class="spk" style="left:22.22%;top:47.41%;animation-delay:-3.89s"></i><i class="spk" style="left:54.39%;top:11.57%;animation-delay:-5.74s"></i><i class="spk" style="left:66.41%;top:82.91%;animation-delay:-7.38s"></i><i class="spk" style="left:33.06%;top:16.55%;animation-delay:-2.46s"></i></div></figure>
+      <figure class="char" data-who="flavio" tabindex="0" role="button" aria-label="Flavio Salzer"><div class="head"><img class="ly" src="%%CH%%flavio-globos.webp" alt=""><img class="pup" src="%%CH%%flavio-pupila-esq.png" alt="" style="left:36.523%;top:51.807%;width:4.785%"><img class="pup" src="%%CH%%flavio-pupila-dir.png" alt="" style="left:59.521%;top:51.807%;width:4.785%"><img class="ly" src="%%CH%%flavio-rosto.webp" alt="Salzer"><i class="spk" style="left:23.24%;top:72.10%;animation-delay:-4.6s;width:6%"></i><i class="spk" style="left:78.66%;top:36.82%;animation-delay:-0.00s"></i><i class="spk" style="left:21.34%;top:37.94%;animation-delay:-2.87s"></i><i class="spk" style="left:79.44%;top:58.64%;animation-delay:-4.71s"></i><i class="spk" style="left:71.19%;top:17.92%;animation-delay:-6.35s"></i><i class="spk" style="left:26.27%;top:18.99%;animation-delay:-1.43s"></i><img class="ly ex ex-t" src="%%CH%%flavio-tragando.webp" alt=""><img class="ly ex ex-b" src="%%CH%%flavio-baforando.webp" alt=""></div></figure>
+      <figure class="char" data-who="padilha" tabindex="0" role="button" aria-label="Gabriel Padilha"><div class="head"><img class="ly" src="%%CH%%padilha-globos.webp" alt=""><img class="pup" src="%%CH%%padilha-pupila-esq.png" alt="" style="left:36.279%;top:45.947%;width:5.225%"><img class="pup" src="%%CH%%padilha-pupila-dir.png" alt="" style="left:60.840%;top:45.947%;width:5.225%"><img class="ly" src="%%CH%%padilha-rosto.webp" alt="Padilha"><i class="spk" style="left:75.15%;top:42.33%;animation-delay:-1.02s"></i><i class="spk" style="left:22.22%;top:47.41%;animation-delay:-3.89s"></i><i class="spk" style="left:54.39%;top:11.57%;animation-delay:-5.74s"></i><i class="spk" style="left:66.41%;top:82.91%;animation-delay:-7.38s"></i><i class="spk" style="left:33.06%;top:16.55%;animation-delay:-2.46s"></i><img class="ly ex ex-t" src="%%CH%%padilha-tragando.webp" alt=""><img class="ly ex ex-b" src="%%CH%%padilha-baforando.webp" alt=""></div></figure>
       <div class="panel" data-for="flavio"><button class="x mono" aria-label="Fechar">← Back</button><h3 class="nm">Flavio Salzer</h3><h4 class="mono">Experience</h4><ul><li><b>GUT</b><span>ACD → Creative Director</span><i>São Paulo</i></li><li><b>LePub</b><span>Creative Director</span><i>São Paulo</i></li><li><b>Africa</b><span>Associate Creative Director</span><i>São Paulo</i></li><li><b>GUT</b><span>Sr Art Director</span><i>São Paulo</i></li><li><b>DPZ</b><span>Sr Art Director</span><i>São Paulo</i></li><li><b>Mutato</b><span>Art Director → Sr Art Director</span><i>São Paulo</i></li><li><b>Delantero</b><span>Head of Art, ACD</span><i>Fortaleza</i></li><li><b>Art&amp;C</b><span>Art Director → Sr Art Director → Creative Lead</span><i>Natal</i></li></ul></div>
       <div class="panel" data-for="padilha"><button class="x mono" aria-label="Fechar">Back →</button><h3 class="nm">Gabriel Padilha</h3><h4 class="mono">Experience</h4><ul><li><b>GUT</b><span>ACD → Creative Director</span><i>São Paulo</i></li><li><b>ESL FACEIT Group</b><span>Senior Creative Strategist</span><i>Berlin</i></li><li><b>AKQA</b><span>Senior Creative Copywriter</span><i>Berlin</i></li><li><b>Grey</b><span>Creative Copywriter</span><i>São Paulo</i></li><li><b>National Geographic</b><span>Creative Copywriter</span><i>São Paulo</i></li><li><b>Ogilvy</b><span>Assistant Art Director → Jr. Creative Copywriter</span><i>Rio de Janeiro</i></li></ul></div>
       <div class="hint mono"><span class="ar">↑</span>Click on us</div>
@@ -434,7 +440,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  let grab=null;
  window.__vape={grab(fn){grab=fn;cur.classList.add("held");go()},release(){grab=null;cur.classList.remove("held");go()},
   exhale(pos,dir,ms){const t0=performance.now();const t=setInterval(()=>{const q=pos(),k=(performance.now()-t0)/ms;if(k>=1)return clearInterval(t);
-    for(let i=0;i<7;i++)P.push({t:"s",x:q.x+R(-4,4),y:q.y+R(-3,3),vx:dir*R(1.2,4.2)*(1-k*.5)+R(-.6,.6),vy:R(-1.9,-.3),r:R(3,7),g:R(.35,1.05),a:R(.06,.13)*(1-k*.6),l:0,L:R(140,230),w:R(0,6.28),q:R(1,2.6),fq:R(.03,.08)});go()},22)}};
+    for(let i=0;i<7;i++)P.push({t:"s",x:q.x+R(-4,4),y:q.y+R(-3,3),vx:dir*R(1.2,4.2)*(1-k*.5)+R(-.6,.6),vy:R(-1.9,-.3),r:R(3,7),g:R(.45,1.2),a:R(.035,.085)*(1-k*.6),l:0,L:R(140,230),w:R(0,6.28),q:R(1,2.6),fq:R(.03,.08)});go()},22)}};
  function frame(){raf=0;const g=grab&&grab(),tx=g?g.x:mx,ty=g?g.y:my,e=g?.16:.35;cx+=(tx-cx)*e;cy+=(ty-cy)*e;cur.style.transform=`translate(${cx}px,${cy}px)`;
    ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation="screen";
    P=P.filter(p=>{p.l++;const f=p.l/p.L;if(f>=1)return false;
@@ -453,16 +459,14 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
    if(x)return set(null);if(!c)return;const w=c.dataset.who;
    if(st.dataset.open===w)return set(null);
    const V=window.__vape,narrow=matchMedia("(max-width:800px)").matches;if(!V||busy)return narrow?null:set(w);
-   if(narrow){busy=true;const head=c.querySelector(".head"),M={flavio:[.525,.725],padilha:[.494,.681]}[w];
-     const mouth=()=>{const r=head.getBoundingClientRect();return{x:r.left+r.width*M[0],y:r.top+r.height*M[1]}};
-     V.grab(mouth);head.classList.add("drag");setTimeout(()=>V.exhale(mouth,w==="flavio"?.6:-.6,1300),380);
-     setTimeout(()=>{head.classList.remove("drag");V.release();busy=false},1800);return}
-   // a cabeça "pega" o vape, dá uma tragada e solta a fumaça enquanto abre a experiência
-   busy=true;const head=c.querySelector(".head"),M={flavio:[.525,.725],padilha:[.494,.681]}[w];
-   const mouth=()=>{const r=head.getBoundingClientRect();return{x:r.left+r.width*M[0],y:r.top+r.height*M[1]}};
-   V.grab(mouth);head.classList.add("drag");
-   setTimeout(()=>{set(w);V.exhale(mouth,w==="flavio"?1:-1,1500)},420);
-   setTimeout(()=>{head.classList.remove("drag");V.release();busy=false},2100)});
+   // a cabeça pega o vape (cursor some e entra a imagem tragando), depois solta a fumaça enquanto a experiência abre
+   busy=true;const head=c.querySelector(".head"),cur=$("#cur");
+   const P={flavio:{t:[.518,.719],b:[.512,.762]},padilha:{t:[.494,.67],b:[.488,.674]}}[w];
+   const at=k=>()=>{const r=head.getBoundingClientRect();return{x:r.left+r.width*P[k][0],y:r.top+r.height*P[k][1]}};
+   V.grab(at("t"));head.classList.add("drag");
+   setTimeout(()=>{cur.classList.add("gone");head.dataset.ex="t"},380);
+   setTimeout(()=>{head.dataset.ex="b";if(!narrow)set(w);V.exhale(at("b"),w==="flavio"?1:-1,1500)},1050);
+   setTimeout(()=>{delete head.dataset.ex;head.classList.remove("drag");V.release();cur.classList.remove("gone");busy=false},2350)});
  let busy=false;
  st.addEventListener("keydown",e=>{const c=e.target.closest(".char");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}});
  addEventListener("keydown",e=>{if(e.key==="Escape")set(null)});
