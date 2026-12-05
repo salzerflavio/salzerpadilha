@@ -522,7 +522,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
    }
    idle()
  },4000+Math.random()*5000)};
- idle()}}
+ if(!matchMedia("(hover:hover) and (pointer:fine)").matches)idle()}}
 
 /* about: cascata nas listas e revelação no scroll */
 {document.querySelectorAll(".panel").forEach(pn=>pn.querySelectorAll("li").forEach((li,i)=>li.style.transitionDelay=(.6+i*.06)+"s"));
