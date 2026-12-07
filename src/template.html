@@ -213,7 +213,7 @@ footer a:hover{opacity:.6}
 html.loading,html.loading body{overflow:hidden}
 .hv{opacity:0;transition:opacity .8s ease}
 html.ready .hv{opacity:var(--fo,1)}
-.hv video,.hv canvas{filter:brightness(var(--fb,1))}
+.hv video,.hv canvas{filter:brightness(var(--fb,1)) saturate(.55) hue-rotate(10deg)}
 .btt{display:flex;flex-direction:column;align-items:center;gap:6px;animation:hintp 2.4s ease-in-out infinite}
 .btt .ar{font-size:18px;animation:hintup 1.2s cubic-bezier(.4,0,.2,1) infinite}
 footer{align-items:flex-end}
